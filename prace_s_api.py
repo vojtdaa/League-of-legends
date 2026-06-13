@@ -4,11 +4,11 @@ API_KEY = "RGAPI-743272c5-c417-41aa-9e56-7326433809ec"
 
 HEADERS = {"X-Riot-Token": API_KEY}
 
-GAME_NAME = str(input("Jmeno: "))
+'''GAME_NAME = str(input("Jmeno: "))
 TAG_LINE = str(input("Tag: "))
-
-'''GAME_NAME = "LilYasuoVert"
-TAG_LINE = "eune"'''
+'''
+GAME_NAME = "LilYasuoVert"
+TAG_LINE = "eune"
 
 pocet_her = int(input("Pocet dnesnich her: "))
 if pocet_her > 20:
