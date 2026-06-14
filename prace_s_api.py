@@ -1,6 +1,6 @@
 import requests
 
-API_KEY = "RGAPI-743272c5-c417-41aa-9e56-7326433809ec"
+API_KEY = "RGAPI-5f148e6d-41cd-49c8-b321-117983abbf04"
 
 HEADERS = {"X-Riot-Token": API_KEY}
 
