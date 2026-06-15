@@ -14,15 +14,20 @@ TAG_LINE = str(input("Tag: "))'''
 GAME_NAME = "LilYasuoVert"
 TAG_LINE = "eune"
 
+api_requests = 0
+
 pocet_her = int(input("Pocet dnesnich her: "))
 if pocet_her > 20: 
     pocet_her = 20
 
 url = f"https://europe.api.riotgames.com/riot/account/v1/accounts/by-riot-id/{GAME_NAME}/{TAG_LINE}"
 puuid = requests.get(url, headers=HEADERS).json()["puuid"]
+api_requests += 1
 
 url = f"https://europe.api.riotgames.com/lol/match/v5/matches/by-puuid/{puuid}/ids"
 matches = requests.get(url, headers=HEADERS).json()
+
+api_requests += 1
 
 pocet_vyher = 0
 
@@ -33,6 +38,7 @@ for i in range(pocet_her):
 
         url = f"https://europe.api.riotgames.com/lol/match/v5/matches/{matches[i]}"
         data = requests.get(url, headers=HEADERS).json()
+        api_requests += 1
 
         info = data["info"]
 
@@ -112,6 +118,7 @@ for i in range(pocet_her):
 dnesni_winrate = round(pocet_vyher/pocet_her*100, 1)
 print()
 print(f"Winrate teto session: \033[32m{dnesni_winrate}%\033[0m" if dnesni_winrate > 50 else f"Winrate teto session: \033[31m{dnesni_winrate}%\033[0m")
+print(f"API requestů využito: {api_requests}")
 print()
 
 with open("databaze.json", "w") as f:
