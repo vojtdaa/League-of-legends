@@ -1,0 +1,44 @@
+{
+  "matches": {
+    "EUN1_3965251080": {
+      "championName": "Warwick",
+      "kills": 4,
+      "deaths": 3,
+      "assists": 7,
+      "win": true,
+      "gameCreation": 1781480451570
+    },
+    "EUN1_3965237590": {
+      "championName": "MasterYi",
+      "kills": 13,
+      "deaths": 2,
+      "assists": 5,
+      "win": true,
+      "gameCreation": 1781478222289
+    },
+    "EUN1_3965218925": {
+      "championName": "Shen",
+      "kills": 6,
+      "deaths": 10,
+      "assists": 6,
+      "win": false,
+      "gameCreation": 1781475944608
+    },
+    "EUN1_3965213122": {
+      "championName": "Vladimir",
+      "kills": 6,
+      "deaths": 9,
+      "assists": 19,
+      "win": true,
+      "gameCreation": 1781473681484
+    },
+    "EUN1_3965081206": {
+      "championName": "Shen",
+      "kills": 6,
+      "deaths": 9,
+      "assists": 17,
+      "win": true,
+      "gameCreation": 1781461436381
+    }
+  }
+}
