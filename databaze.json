@@ -127,6 +127,38 @@
       "assists": 6,
       "win": true,
       "gameCreation": 1781302377547
+    },
+    "EUN1_3965321529": {
+      "championName": "Warwick",
+      "kills": 10,
+      "deaths": 2,
+      "assists": 7,
+      "win": true,
+      "gameCreation": 1781520911413
+    },
+    "EUN1_3963934012": {
+      "championName": "Poppy",
+      "kills": 1,
+      "deaths": 6,
+      "assists": 1,
+      "win": false,
+      "gameCreation": 1781265998561
+    },
+    "EUN1_3963926499": {
+      "championName": "Warwick",
+      "kills": 8,
+      "deaths": 10,
+      "assists": 5,
+      "win": false,
+      "gameCreation": 1781263604000
+    },
+    "EUN1_3963913600": {
+      "championName": "Warwick",
+      "kills": 16,
+      "deaths": 3,
+      "assists": 15,
+      "win": true,
+      "gameCreation": 1781261090906
     }
   }
 }
