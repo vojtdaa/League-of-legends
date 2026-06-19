@@ -9,6 +9,7 @@ with open("databaze.json", "r") as f:
 
 load_dotenv()
 API_KEY = os.getenv("API_KEY")
+print(API_KEY)
 
 HEADERS = {"X-Riot-Token": API_KEY}
 
@@ -25,7 +26,14 @@ if pocet_her > 20:
     pocet_her = 20
 
 url = f"https://europe.api.riotgames.com/riot/account/v1/accounts/by-riot-id/{GAME_NAME}/{TAG_LINE}"
-puuid = requests.get(url, headers=HEADERS).json()["puuid"]
+r = requests.get(url, headers=HEADERS)
+
+if r.status_code != 200:
+    print("API error:", r.status_code)
+    exit()
+
+puuid = r.json()["puuid"]
+
 api_requests += 1
 
 url = f"https://europe.api.riotgames.com/lol/match/v5/matches/by-puuid/{puuid}/ids"
