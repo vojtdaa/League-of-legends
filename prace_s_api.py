@@ -9,7 +9,6 @@ with open("databaze.json", "r") as f:
 
 load_dotenv()
 API_KEY = os.getenv("API_KEY")
-print(API_KEY)
 
 HEADERS = {"X-Riot-Token": API_KEY}
 
@@ -82,12 +81,13 @@ for i in range(pocet_her):
                 break
 
         databaze["matches"][matches[i]] = {
-            "championName": championName,
+            "gameCreation": gameCreation,
+            "player": 
+            {"championName": championName,
             "kills": kills,
             "deaths": deaths,
             "assists": assists,
-            "win": win,
-            "gameCreation": gameCreation
+            "win": win}
         }
 
 
