@@ -4,7 +4,7 @@ import json
 with open("databaze.json", "r") as f:
     databaze = json.load(f)
 
-API_KEY = "RGAPI-7592d221-66af-4fbc-a45e-486b16a76cf6"
+API_KEY = "RGAPI-ea83b8fe-383a-4e13-b697-cd858d4a7a96"
 
 HEADERS = {"X-Riot-Token": API_KEY}
 
