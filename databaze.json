@@ -119,6 +119,102 @@
       "assists": 12,
       "win": false,
       "gameCreation": 1781310522695
+    },
+    "EUN1_3967095846": {
+      "championName": "Shen",
+      "kills": 8,
+      "deaths": 9,
+      "assists": 17,
+      "win": true,
+      "gameCreation": 1781884110900
+    },
+    "EUN1_3967085193": {
+      "championName": "Shen",
+      "kills": 4,
+      "deaths": 4,
+      "assists": 17,
+      "win": true,
+      "gameCreation": 1781881642961
+    },
+    "EUN1_3966841202": {
+      "championName": "Sylas",
+      "kills": 3,
+      "deaths": 13,
+      "assists": 1,
+      "win": false,
+      "gameCreation": 1781814518671
+    },
+    "EUN1_3966833348": {
+      "championName": "Vladimir",
+      "kills": 0,
+      "deaths": 0,
+      "assists": 0,
+      "win": false,
+      "gameCreation": 1781813920438
+    },
+    "EUN1_3966800910": {
+      "championName": "Vladimir",
+      "kills": 4,
+      "deaths": 4,
+      "assists": 0,
+      "win": false,
+      "gameCreation": 1781811282299
+    },
+    "EUN1_3966744772": {
+      "championName": "Amumu",
+      "kills": 8,
+      "deaths": 11,
+      "assists": 2,
+      "win": false,
+      "gameCreation": 1781805563659
+    },
+    "EUN1_3966727870": {
+      "championName": "Darius",
+      "kills": 6,
+      "deaths": 9,
+      "assists": 1,
+      "win": false,
+      "gameCreation": 1781803703005
+    },
+    "EUN1_3966711968": {
+      "championName": "Kayn",
+      "kills": 7,
+      "deaths": 4,
+      "assists": 0,
+      "win": false,
+      "gameCreation": 1781801592268
+    },
+    "EUN1_3966714206": {
+      "championName": "Warwick",
+      "kills": 0,
+      "deaths": 0,
+      "assists": 0,
+      "win": true,
+      "gameCreation": 1781801232299
+    },
+    "EUN1_3966634587": {
+      "championName": "Warwick",
+      "kills": 5,
+      "deaths": 7,
+      "assists": 4,
+      "win": false,
+      "gameCreation": 1781790550231
+    },
+    "EUN1_3966622072": {
+      "championName": "Warwick",
+      "kills": 6,
+      "deaths": 5,
+      "assists": 21,
+      "win": true,
+      "gameCreation": 1781788008182
+    },
+    "EUN1_3965599003": {
+      "championName": "Warwick",
+      "kills": 12,
+      "deaths": 11,
+      "assists": 11,
+      "win": false,
+      "gameCreation": 1781556733051
     }
   }
 }

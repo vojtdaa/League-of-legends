@@ -1,10 +1,14 @@
 import requests
 import json
+from dotenv import load_dotenv
+import os
 
 with open("databaze.json", "r") as f:
     databaze = json.load(f)
 
-API_KEY = "RGAPI-ea83b8fe-383a-4e13-b697-cd858d4a7a96"
+
+load_dotenv()
+API_KEY = os.getenv("API_KEY")
 
 HEADERS = {"X-Riot-Token": API_KEY}
 
