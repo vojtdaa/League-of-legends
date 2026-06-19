@@ -82,12 +82,11 @@ for i in range(pocet_her):
 
         databaze["matches"][matches[i]] = {
             "gameCreation": gameCreation,
-            "player": 
-            {"championName": championName,
+            "championName": championName,
             "kills": kills,
             "deaths": deaths,
             "assists": assists,
-            "win": win}
+            "win": win
         }
 
 
