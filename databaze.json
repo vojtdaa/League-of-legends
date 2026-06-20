@@ -706,6 +706,66 @@
           "win": true
         }
       }
+    },
+    "EUN1_3967552161": {
+      "gameCreation": 1781973878299,
+      "participants": {
+        "XAMUaJU0cTFWeviSsOdLLt-ruXHP6m9xt-ke4FqyKHoHMs80oAM0Fj55CO6Ot-_O8-NN0TbyjSe0hA": {
+          "championName": "Shen",
+          "kills": 0,
+          "deaths": 3,
+          "assists": 3,
+          "win": false
+        }
+      }
+    },
+    "EUN1_3967525881": {
+      "gameCreation": 1781971458550,
+      "participants": {
+        "XAMUaJU0cTFWeviSsOdLLt-ruXHP6m9xt-ke4FqyKHoHMs80oAM0Fj55CO6Ot-_O8-NN0TbyjSe0hA": {
+          "championName": "Vladimir",
+          "kills": 4,
+          "deaths": 12,
+          "assists": 11,
+          "win": true
+        }
+      }
+    },
+    "EUN1_3967514576": {
+      "gameCreation": 1781969006269,
+      "participants": {
+        "XAMUaJU0cTFWeviSsOdLLt-ruXHP6m9xt-ke4FqyKHoHMs80oAM0Fj55CO6Ot-_O8-NN0TbyjSe0hA": {
+          "championName": "Ezreal",
+          "kills": 8,
+          "deaths": 6,
+          "assists": 11,
+          "win": false
+        }
+      }
+    },
+    "EUN1_3967489959": {
+      "gameCreation": 1781966212789,
+      "participants": {
+        "XAMUaJU0cTFWeviSsOdLLt-ruXHP6m9xt-ke4FqyKHoHMs80oAM0Fj55CO6Ot-_O8-NN0TbyjSe0hA": {
+          "championName": "Shen",
+          "kills": 2,
+          "deaths": 6,
+          "assists": 3,
+          "win": false
+        }
+      }
+    },
+    "EUN1_3967477319": {
+      "gameCreation": 1781963511078,
+      "participants": {
+        "XAMUaJU0cTFWeviSsOdLLt-ruXHP6m9xt-ke4FqyKHoHMs80oAM0Fj55CO6Ot-_O8-NN0TbyjSe0hA": {
+          "championName": "Shen",
+          "kills": 3,
+          "deaths": 4,
+          "assists": 17,
+          "win": false
+        }
+      }
     }
   }
 }
