@@ -8,32 +8,51 @@ with open("databaze.json", "r") as f:
 
 
 load_dotenv()
+
 API_KEY = os.getenv("API_KEY")
 
 HEADERS = {"X-Riot-Token": API_KEY}
 
-'''GAME_NAME = str(input("Jmeno: "))
-TAG_LINE = str(input("Tag: "))'''
-
-GAME_NAME = "LilYasuoVert"
-TAG_LINE = "eune"
-
+nacteno_z_databaze = 0
+pocet_her = 10
 api_requests = 0
 
-pocet_her = int(input("Pocet dnesnich her: "))
-if pocet_her > 20: 
-    pocet_her = 20
+def FindPlayer():
+    '''GAME_NAME = "LilYasuoVert"
+    TAG_LINE = "eune"'''
 
-url = f"https://europe.api.riotgames.com/riot/account/v1/accounts/by-riot-id/{GAME_NAME}/{TAG_LINE}"
-r = requests.get(url, headers=HEADERS)
+    GAME_NAME = str(input("Summoners name: "))
+    TAG_LINE = str(input("Tag: "))
 
-if r.status_code != 200:
-    print("API error:", r.status_code)
-    exit()
+    url = f"https://europe.api.riotgames.com/riot/account/v1/accounts/by-riot-id/{GAME_NAME}/{TAG_LINE}"
+    r = requests.get(url, headers=HEADERS)
 
-puuid = r.json()["puuid"]
+    if r.status_code == 404:
+        print("Player not found!")
+        return
 
-api_requests += 1
+    # testuje platnost api klice a dalsi chyby
+    if r.status_code != 200:
+        print("API error:", r.status_code)
+        exit()
+
+    return r.json()["puuid"]
+
+def CountKDA(kills, deaths, assists):
+    if deaths == 0:
+        return kills + assists
+    else:
+        return (kills + assists)/deaths
+
+
+while True:
+    temp = FindPlayer()
+    api_requests += 1
+
+    if temp != None:
+        puuid = temp
+        break
+
 
 url = f"https://europe.api.riotgames.com/lol/match/v5/matches/by-puuid/{puuid}/ids"
 matches = requests.get(url, headers=HEADERS).json()
@@ -45,7 +64,7 @@ pocet_vyher = 0
 for i in range(pocet_her):
 
     # pokud jeste neni v databazi, tak ulozi
-    if matches[i] not in databaze["matches"]:
+    if matches[i] not in databaze["matches"] or puuid not in databaze["matches"][matches[i]]["participants"]:
 
         url = f"https://europe.api.riotgames.com/lol/match/v5/matches/{matches[i]}"
         data = requests.get(url, headers=HEADERS).json()
@@ -62,9 +81,6 @@ for i in range(pocet_her):
                 if player["win"]:
                     pocet_vyher += 1
 
-                current_match_id = matches[i]
-                databaze["matches"][current_match_id] = {}
-
                 championName = player["championName"]
                 kills = player["kills"]
                 deaths = player["deaths"]
@@ -73,40 +89,48 @@ for i in range(pocet_her):
                 gameCreation = info["gameCreation"]
                 
                 # vypocet KDA
-                if player["deaths"] == 0:
-                    kda = player["kills"] + player["assists"]
-                else:   
-                    kda = (player["kills"] + player["assists"]) / player["deaths"]
-                kda = round(kda, 1)
-                break
+                kda = round(CountKDA(player["kills"], player["deaths"], player["assists"]), 1)
 
-        databaze["matches"][matches[i]] = {
-            "gameCreation": gameCreation,
-            "championName": championName,
-            "kills": kills,
-            "deaths": deaths,
-            "assists": assists,
-            "win": win
-        }
+                break
+        
+        # vytvori v databazi cely match
+        if matches[i] not in databaze["matches"]:
+            databaze["matches"][matches[i]] = {
+                "gameCreation": gameCreation,
+
+                "participants": {
+                    puuid: {
+                        "championName": championName,
+                        "kills": kills,
+                        "deaths": deaths,
+                        "assists": assists,
+                        "win": win}}
+            }
+        
+        # pouze prida dalsiho hrace a jeho staty
+        else:
+            databaze["matches"][matches[i]]["participants"][puuid] = {
+                        "championName": championName,
+                        "kills": kills,
+                        "deaths": deaths,
+                        "assists": assists,
+                        "win": win}
 
 
     else:
-        championName = databaze["matches"][matches[i]]["championName"]
-        kills = databaze["matches"][matches[i]]["kills"]
-        deaths = databaze["matches"][matches[i]]["deaths"]
-        assists = databaze["matches"][matches[i]]["assists"]
-        win = databaze["matches"][matches[i]]["win"]
+        nacteno_z_databaze += 1
+        championName = databaze["matches"][matches[i]]["participants"][puuid]["championName"]
+        kills = databaze["matches"][matches[i]]["participants"][puuid]["kills"]
+        deaths = databaze["matches"][matches[i]]["participants"][puuid]["deaths"]
+        assists = databaze["matches"][matches[i]]["participants"][puuid]["assists"]
+        win = databaze["matches"][matches[i]]["participants"][puuid]["win"]
 
         # vypocita pocet vyher
         if win == True:
             pocet_vyher += 1
 
         # vypocet KDA
-        if deaths == 0:
-            kda = kills + assists
-        else:   
-            kda = (kills + assists) / deaths
-        kda = round(kda, 1)
+        kda = round(CountKDA(kills, deaths, assists), 1)
 
 
     #-----------------------------------------------------------------------
@@ -130,7 +154,6 @@ dnesni_winrate = round(pocet_vyher/pocet_her*100, 1)
 print()
 print(f"Winrate teto session: \033[32m{dnesni_winrate}%\033[0m" if dnesni_winrate > 50 else f"Winrate teto session: \033[31m{dnesni_winrate}%\033[0m")
 print(f"API requestů využito: {api_requests}")
-print()
-
+print(f"Z databaze nacteno: {nacteno_z_databaze} zapasu")
 with open("databaze.json", "w") as f:
     json.dump(databaze, f, indent = 2)
