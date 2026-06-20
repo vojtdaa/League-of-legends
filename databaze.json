@@ -790,6 +790,42 @@
           "win": true
         }
       }
+    },
+    "EUN1_3967734970": {
+      "gameCreation": 1781996819690,
+      "participants": {
+        "XAMUaJU0cTFWeviSsOdLLt-ruXHP6m9xt-ke4FqyKHoHMs80oAM0Fj55CO6Ot-_O8-NN0TbyjSe0hA": {
+          "championName": "Yorick",
+          "kills": 4,
+          "deaths": 6,
+          "assists": 9,
+          "win": false
+        }
+      }
+    },
+    "EUN1_3967718873": {
+      "gameCreation": 1781994644647,
+      "participants": {
+        "XAMUaJU0cTFWeviSsOdLLt-ruXHP6m9xt-ke4FqyKHoHMs80oAM0Fj55CO6Ot-_O8-NN0TbyjSe0hA": {
+          "championName": "Yorick",
+          "kills": 4,
+          "deaths": 1,
+          "assists": 8,
+          "win": true
+        }
+      }
+    },
+    "EUN1_3967704051": {
+      "gameCreation": 1781992522156,
+      "participants": {
+        "XAMUaJU0cTFWeviSsOdLLt-ruXHP6m9xt-ke4FqyKHoHMs80oAM0Fj55CO6Ot-_O8-NN0TbyjSe0hA": {
+          "championName": "Garen",
+          "kills": 8,
+          "deaths": 5,
+          "assists": 3,
+          "win": false
+        }
+      }
     }
   }
 }
