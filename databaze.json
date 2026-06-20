@@ -574,6 +574,138 @@
           "win": true
         }
       }
+    },
+    "EUN1_3967404727": {
+      "gameCreation": 1781952182652,
+      "participants": {
+        "rL9h6vcPbBRf40bSFbucgFEJ3jqVgclaNSxzdb33V8odpUI5m_uh69S90dcPylrMKpon5eB1DJOUxw": {
+          "championName": "Velkoz",
+          "kills": 9,
+          "deaths": 10,
+          "assists": 12,
+          "win": true
+        }
+      }
+    },
+    "EUN1_3967113143": {
+      "gameCreation": 1781885280867,
+      "participants": {
+        "rL9h6vcPbBRf40bSFbucgFEJ3jqVgclaNSxzdb33V8odpUI5m_uh69S90dcPylrMKpon5eB1DJOUxw": {
+          "championName": "Katarina",
+          "kills": 11,
+          "deaths": 11,
+          "assists": 9,
+          "win": false
+        }
+      }
+    },
+    "EUN1_3967085906": {
+      "gameCreation": 1781882718628,
+      "participants": {
+        "rL9h6vcPbBRf40bSFbucgFEJ3jqVgclaNSxzdb33V8odpUI5m_uh69S90dcPylrMKpon5eB1DJOUxw": {
+          "championName": "Mel",
+          "kills": 20,
+          "deaths": 5,
+          "assists": 6,
+          "win": true
+        }
+      }
+    },
+    "EUN1_3967077427": {
+      "gameCreation": 1781880512379,
+      "participants": {
+        "rL9h6vcPbBRf40bSFbucgFEJ3jqVgclaNSxzdb33V8odpUI5m_uh69S90dcPylrMKpon5eB1DJOUxw": {
+          "championName": "Twitch",
+          "kills": 7,
+          "deaths": 13,
+          "assists": 3,
+          "win": false
+        }
+      }
+    },
+    "EUN1_3967073823": {
+      "gameCreation": 1781880149009,
+      "participants": {
+        "rL9h6vcPbBRf40bSFbucgFEJ3jqVgclaNSxzdb33V8odpUI5m_uh69S90dcPylrMKpon5eB1DJOUxw": {
+          "championName": "Varus",
+          "kills": 0,
+          "deaths": 1,
+          "assists": 0,
+          "win": true
+        }
+      }
+    },
+    "EUN1_3966764957": {
+      "gameCreation": 1781807869441,
+      "participants": {
+        "rL9h6vcPbBRf40bSFbucgFEJ3jqVgclaNSxzdb33V8odpUI5m_uh69S90dcPylrMKpon5eB1DJOUxw": {
+          "championName": "Smolder",
+          "kills": 10,
+          "deaths": 12,
+          "assists": 7,
+          "win": false
+        }
+      }
+    },
+    "EUN1_3966751537": {
+      "gameCreation": 1781805863317,
+      "participants": {
+        "rL9h6vcPbBRf40bSFbucgFEJ3jqVgclaNSxzdb33V8odpUI5m_uh69S90dcPylrMKpon5eB1DJOUxw": {
+          "championName": "Katarina",
+          "kills": 15,
+          "deaths": 2,
+          "assists": 11,
+          "win": true
+        }
+      }
+    },
+    "EUN1_3966717645": {
+      "gameCreation": 1781802241391,
+      "participants": {
+        "rL9h6vcPbBRf40bSFbucgFEJ3jqVgclaNSxzdb33V8odpUI5m_uh69S90dcPylrMKpon5eB1DJOUxw": {
+          "championName": "Nilah",
+          "kills": 10,
+          "deaths": 12,
+          "assists": 7,
+          "win": true
+        }
+      }
+    },
+    "EUN1_3966616861": {
+      "gameCreation": 1781788410880,
+      "participants": {
+        "rL9h6vcPbBRf40bSFbucgFEJ3jqVgclaNSxzdb33V8odpUI5m_uh69S90dcPylrMKpon5eB1DJOUxw": {
+          "championName": "Twitch",
+          "kills": 20,
+          "deaths": 7,
+          "assists": 6,
+          "win": true
+        }
+      }
+    },
+    "EUN1_3966606540": {
+      "gameCreation": 1781786044628,
+      "participants": {
+        "rL9h6vcPbBRf40bSFbucgFEJ3jqVgclaNSxzdb33V8odpUI5m_uh69S90dcPylrMKpon5eB1DJOUxw": {
+          "championName": "Ezreal",
+          "kills": 6,
+          "deaths": 10,
+          "assists": 10,
+          "win": true
+        }
+      }
+    },
+    "EUN1_3967361029": {
+      "gameCreation": 1781941635040,
+      "participants": {
+        "Q7TvQstCrLK3uUaOt6YjyJvdo-VAUecyPtwSBQUhA6ma03oUHfa6gjlLWO_pgSjM4Wb_wX29lqf1Xw": {
+          "championName": "JarvanIV",
+          "kills": 6,
+          "deaths": 3,
+          "assists": 20,
+          "win": true
+        }
+      }
     }
   }
 }
