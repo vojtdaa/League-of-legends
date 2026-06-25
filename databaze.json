@@ -836,6 +836,13 @@
           "deaths": 0,
           "assists": 6,
           "win": true
+        },
+        "6ND_AtsMVeDdPGMPYow0ibV9v_c7CehQ-WvUtKXlU_JHZcBcqXLmI_LjiNYSzRP1xi157905Kthvdg": {
+          "championName": "Ahri",
+          "kills": 7,
+          "deaths": 0,
+          "assists": 6,
+          "win": true
         }
       }
     },
@@ -848,6 +855,13 @@
           "deaths": 5,
           "assists": 3,
           "win": false
+        },
+        "6ND_AtsMVeDdPGMPYow0ibV9v_c7CehQ-WvUtKXlU_JHZcBcqXLmI_LjiNYSzRP1xi157905Kthvdg": {
+          "championName": "Nilah",
+          "kills": 2,
+          "deaths": 6,
+          "assists": 4,
+          "win": false
         }
       }
     },
@@ -857,6 +871,13 @@
         "XAMUaJU0cTFWeviSsOdLLt-ruXHP6m9xt-ke4FqyKHoHMs80oAM0Fj55CO6Ot-_O8-NN0TbyjSe0hA": {
           "championName": "Yorick",
           "kills": 2,
+          "deaths": 2,
+          "assists": 7,
+          "win": true
+        },
+        "6ND_AtsMVeDdPGMPYow0ibV9v_c7CehQ-WvUtKXlU_JHZcBcqXLmI_LjiNYSzRP1xi157905Kthvdg": {
+          "championName": "Sivir",
+          "kills": 8,
           "deaths": 2,
           "assists": 7,
           "win": true
@@ -871,6 +892,13 @@
           "kills": 16,
           "deaths": 2,
           "assists": 5,
+          "win": true
+        },
+        "6ND_AtsMVeDdPGMPYow0ibV9v_c7CehQ-WvUtKXlU_JHZcBcqXLmI_LjiNYSzRP1xi157905Kthvdg": {
+          "championName": "Xayah",
+          "kills": 4,
+          "deaths": 4,
+          "assists": 7,
           "win": true
         }
       }
@@ -944,6 +972,240 @@
           "deaths": 1,
           "assists": 6,
           "win": true
+        }
+      }
+    },
+    "EUN1_3969827036": {
+      "gameCreation": 1782413165630,
+      "participants": {
+        "XAMUaJU0cTFWeviSsOdLLt-ruXHP6m9xt-ke4FqyKHoHMs80oAM0Fj55CO6Ot-_O8-NN0TbyjSe0hA": {
+          "championName": "Vayne",
+          "kills": 5,
+          "deaths": 8,
+          "assists": 8,
+          "win": true
+        },
+        "6ND_AtsMVeDdPGMPYow0ibV9v_c7CehQ-WvUtKXlU_JHZcBcqXLmI_LjiNYSzRP1xi157905Kthvdg": {
+          "championName": "Brand",
+          "kills": 7,
+          "deaths": 5,
+          "assists": 17,
+          "win": true
+        }
+      }
+    },
+    "EUN1_3969738367": {
+      "gameCreation": 1782402566062,
+      "participants": {
+        "XAMUaJU0cTFWeviSsOdLLt-ruXHP6m9xt-ke4FqyKHoHMs80oAM0Fj55CO6Ot-_O8-NN0TbyjSe0hA": {
+          "championName": "Ezreal",
+          "kills": 11,
+          "deaths": 4,
+          "assists": 14,
+          "win": true
+        },
+        "6ND_AtsMVeDdPGMPYow0ibV9v_c7CehQ-WvUtKXlU_JHZcBcqXLmI_LjiNYSzRP1xi157905Kthvdg": {
+          "championName": "Brand",
+          "kills": 7,
+          "deaths": 7,
+          "assists": 15,
+          "win": true
+        }
+      }
+    },
+    "EUN1_3969722243": {
+      "gameCreation": 1782400211360,
+      "participants": {
+        "XAMUaJU0cTFWeviSsOdLLt-ruXHP6m9xt-ke4FqyKHoHMs80oAM0Fj55CO6Ot-_O8-NN0TbyjSe0hA": {
+          "championName": "Ezreal",
+          "kills": 8,
+          "deaths": 3,
+          "assists": 2,
+          "win": true
+        },
+        "6ND_AtsMVeDdPGMPYow0ibV9v_c7CehQ-WvUtKXlU_JHZcBcqXLmI_LjiNYSzRP1xi157905Kthvdg": {
+          "championName": "Brand",
+          "kills": 0,
+          "deaths": 4,
+          "assists": 10,
+          "win": true
+        }
+      }
+    },
+    "EUN1_3969709217": {
+      "gameCreation": 1782398654309,
+      "participants": {
+        "XAMUaJU0cTFWeviSsOdLLt-ruXHP6m9xt-ke4FqyKHoHMs80oAM0Fj55CO6Ot-_O8-NN0TbyjSe0hA": {
+          "championName": "Ezreal",
+          "kills": 8,
+          "deaths": 2,
+          "assists": 3,
+          "win": true
+        },
+        "6ND_AtsMVeDdPGMPYow0ibV9v_c7CehQ-WvUtKXlU_JHZcBcqXLmI_LjiNYSzRP1xi157905Kthvdg": {
+          "championName": "Brand",
+          "kills": 2,
+          "deaths": 3,
+          "assists": 7,
+          "win": true
+        }
+      }
+    },
+    "EUN1_3969694116": {
+      "gameCreation": 1782395977210,
+      "participants": {
+        "XAMUaJU0cTFWeviSsOdLLt-ruXHP6m9xt-ke4FqyKHoHMs80oAM0Fj55CO6Ot-_O8-NN0TbyjSe0hA": {
+          "championName": "Yorick",
+          "kills": 8,
+          "deaths": 7,
+          "assists": 5,
+          "win": false
+        },
+        "6ND_AtsMVeDdPGMPYow0ibV9v_c7CehQ-WvUtKXlU_JHZcBcqXLmI_LjiNYSzRP1xi157905Kthvdg": {
+          "championName": "MissFortune",
+          "kills": 3,
+          "deaths": 6,
+          "assists": 6,
+          "win": false
+        }
+      }
+    },
+    "EUN1_3969673739": {
+      "gameCreation": 1782393931298,
+      "participants": {
+        "XAMUaJU0cTFWeviSsOdLLt-ruXHP6m9xt-ke4FqyKHoHMs80oAM0Fj55CO6Ot-_O8-NN0TbyjSe0hA": {
+          "championName": "Yorick",
+          "kills": 8,
+          "deaths": 3,
+          "assists": 7,
+          "win": true
+        },
+        "6ND_AtsMVeDdPGMPYow0ibV9v_c7CehQ-WvUtKXlU_JHZcBcqXLmI_LjiNYSzRP1xi157905Kthvdg": {
+          "championName": "Ahri",
+          "kills": 6,
+          "deaths": 2,
+          "assists": 8,
+          "win": true
+        }
+      }
+    },
+    "EUN1_3965446151": {
+      "gameCreation": 1781540529415,
+      "participants": {
+        "SupiS_VRqCf2YT_Y3ZwfmWA7wUcHLZHi80z_6JOgdZoPaj1r0eWssQNyE0NaJkz3jc0puAiuyZtr2g": {
+          "championName": "Yasuo",
+          "kills": 7,
+          "deaths": 7,
+          "assists": 5,
+          "win": false
+        }
+      }
+    },
+    "EUN1_3965413595": {
+      "gameCreation": 1781536907971,
+      "participants": {
+        "SupiS_VRqCf2YT_Y3ZwfmWA7wUcHLZHi80z_6JOgdZoPaj1r0eWssQNyE0NaJkz3jc0puAiuyZtr2g": {
+          "championName": "Maokai",
+          "kills": 13,
+          "deaths": 6,
+          "assists": 7,
+          "win": false
+        }
+      }
+    },
+    "EUN1_3960578213": {
+      "gameCreation": 1780590104576,
+      "participants": {
+        "SupiS_VRqCf2YT_Y3ZwfmWA7wUcHLZHi80z_6JOgdZoPaj1r0eWssQNyE0NaJkz3jc0puAiuyZtr2g": {
+          "championName": "Rengar",
+          "kills": 9,
+          "deaths": 11,
+          "assists": 4,
+          "win": false
+        }
+      }
+    },
+    "EUN1_3960570164": {
+      "gameCreation": 1780589140760,
+      "participants": {
+        "SupiS_VRqCf2YT_Y3ZwfmWA7wUcHLZHi80z_6JOgdZoPaj1r0eWssQNyE0NaJkz3jc0puAiuyZtr2g": {
+          "championName": "Galio",
+          "kills": 6,
+          "deaths": 1,
+          "assists": 1,
+          "win": true
+        }
+      }
+    },
+    "EUN1_3960098990": {
+      "gameCreation": 1780501232434,
+      "participants": {
+        "SupiS_VRqCf2YT_Y3ZwfmWA7wUcHLZHi80z_6JOgdZoPaj1r0eWssQNyE0NaJkz3jc0puAiuyZtr2g": {
+          "championName": "Veigar",
+          "kills": 17,
+          "deaths": 9,
+          "assists": 11,
+          "win": true
+        }
+      }
+    },
+    "EUN1_3960090714": {
+      "gameCreation": 1780499653379,
+      "participants": {
+        "SupiS_VRqCf2YT_Y3ZwfmWA7wUcHLZHi80z_6JOgdZoPaj1r0eWssQNyE0NaJkz3jc0puAiuyZtr2g": {
+          "championName": "Viego",
+          "kills": 14,
+          "deaths": 8,
+          "assists": 13,
+          "win": false
+        }
+      }
+    },
+    "EUN1_3960076852": {
+      "gameCreation": 1780498032793,
+      "participants": {
+        "SupiS_VRqCf2YT_Y3ZwfmWA7wUcHLZHi80z_6JOgdZoPaj1r0eWssQNyE0NaJkz3jc0puAiuyZtr2g": {
+          "championName": "DrMundo",
+          "kills": 12,
+          "deaths": 7,
+          "assists": 7,
+          "win": true
+        }
+      }
+    },
+    "EUN1_3960071736": {
+      "gameCreation": 1780496885193,
+      "participants": {
+        "SupiS_VRqCf2YT_Y3ZwfmWA7wUcHLZHi80z_6JOgdZoPaj1r0eWssQNyE0NaJkz3jc0puAiuyZtr2g": {
+          "championName": "Caitlyn",
+          "kills": 4,
+          "deaths": 7,
+          "assists": 3,
+          "win": false
+        }
+      }
+    },
+    "EUN1_3960060720": {
+      "gameCreation": 1780495245582,
+      "participants": {
+        "SupiS_VRqCf2YT_Y3ZwfmWA7wUcHLZHi80z_6JOgdZoPaj1r0eWssQNyE0NaJkz3jc0puAiuyZtr2g": {
+          "championName": "Katarina",
+          "kills": 5,
+          "deaths": 9,
+          "assists": 11,
+          "win": true
+        }
+      }
+    },
+    "EUN1_3960057208": {
+      "gameCreation": 1780493867150,
+      "participants": {
+        "SupiS_VRqCf2YT_Y3ZwfmWA7wUcHLZHi80z_6JOgdZoPaj1r0eWssQNyE0NaJkz3jc0puAiuyZtr2g": {
+          "championName": "Nidalee",
+          "kills": 3,
+          "deaths": 8,
+          "assists": 6,
+          "win": false
         }
       }
     }

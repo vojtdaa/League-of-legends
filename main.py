@@ -51,12 +51,16 @@ def CountKDA(kills, deaths, assists):
         return (kills + assists)/deaths
 
 @st.cache_data
-def GetMatches(url):
-    return requests.get(url, headers=HEADERS).json() 
+def Api_Get(url):
+    return requests.get(url, headers=HEADERS).json()
 
 @st.cache_data
-def GetData(url):
-    return requests.get(url, headers=HEADERS).json()
+def get_latest_patch():
+    return requests.get("https://ddragon.leagueoflegends.com/api/versions.json").json()[0]
+
+ddragon_patch = get_latest_patch()
+#------------------------------------------------------
+#------------------------------------------------------
 
 if st.button("Load"):
     # pokud neni vyplnene jmeno nebo tag tak vyhodi error
@@ -74,9 +78,72 @@ if st.button("Load"):
         st.error("Player not found")
         st.stop()
 
+    url = f"https://eun1.api.riotgames.com/lol/league/v4/entries/by-puuid/{puuid}"
+    data = Api_Get(url)
+
+    tier, rank, leaguePoints = "unranked", "", 0
+
+    for info in data:
+        if info["queueType"] == "RANKED_SOLO_5x5":
+            tier = info["tier"]
+            rank = info["rank"]
+            leaguePoints = info["leaguePoints"]
+
+    tier = tier.lower()
+    if tier == "unranked":
+        st.markdown(
+        f"""
+        <div style="display: flex;">
+            <div style="
+                background-color: #1a1a2e;
+                padding: 10px 10px;
+                border-radius: 10px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 20px;
+            ">
+                <div>
+                    <p style="color: #aaa; margin: 0; font-size: 14px;">{GAME_NAME}#{TAG_LINE}</p>
+                    <h3 style="color: white; margin: 0;">{tier.capitalize()} {rank}</h3>
+                    <p style="color: #aaa; margin: 0;">{leaguePoints} LP</p>
+                </div>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+    else:
+        url_ikonky = f"https://static.bigbrain.gg/assets/lol/ranks/s13/{tier}.png"
+
+        st.markdown(
+        f"""
+        <div style="display: flex;">
+            <div style="
+                background-color: #1a1a2e;
+                padding: 10px 10px;
+                border-radius: 10px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 20px;
+            ">
+                <img src="{url_ikonky}" style="width: 90px; height: 90px;">
+                <div>
+                    <p style="color: #aaa; margin: 0; font-size: 14px;">{GAME_NAME}#{TAG_LINE}</p>
+                    <h3 style="color: white; margin: 0;">{tier.capitalize()} {rank}</h3>
+                    <p style="color: #aaa; margin: 0;">{leaguePoints} LP</p>
+                </div>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+
     url = f"https://europe.api.riotgames.com/lol/match/v5/matches/by-puuid/{puuid}/ids"
 
-    matches = GetMatches(url)
+    matches = Api_Get(url)
     st.session_state.api_requests += 1
 
 
@@ -90,7 +157,7 @@ if st.button("Load"):
 
             url = f"https://europe.api.riotgames.com/lol/match/v5/matches/{matches[i]}"
                        
-            data = GetData(url)
+            data = Api_Get(url)
 
             st.session_state.api_requests += 1
 
@@ -164,7 +231,7 @@ if st.button("Load"):
             barva_prouzku = "#dc3545"
             text_vysledku = "Prohra"
 
-        url_ikonky = f"https://ddragon.leagueoflegends.com/cdn/16.1.1/img/champion/{championName}.png"
+        url_ikonky = f"https://ddragon.leagueoflegends.com/cdn/{ddragon_patch}/img/champion/{championName}.png"
 
         with st.container(border=True):
             
