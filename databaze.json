@@ -826,6 +826,126 @@
           "win": false
         }
       }
+    },
+    "EUN1_3969664346": {
+      "gameCreation": 1782391871501,
+      "participants": {
+        "XAMUaJU0cTFWeviSsOdLLt-ruXHP6m9xt-ke4FqyKHoHMs80oAM0Fj55CO6Ot-_O8-NN0TbyjSe0hA": {
+          "championName": "Yorick",
+          "kills": 4,
+          "deaths": 0,
+          "assists": 6,
+          "win": true
+        }
+      }
+    },
+    "EUN1_3969652142": {
+      "gameCreation": 1782389885595,
+      "participants": {
+        "XAMUaJU0cTFWeviSsOdLLt-ruXHP6m9xt-ke4FqyKHoHMs80oAM0Fj55CO6Ot-_O8-NN0TbyjSe0hA": {
+          "championName": "Vladimir",
+          "kills": 1,
+          "deaths": 5,
+          "assists": 3,
+          "win": false
+        }
+      }
+    },
+    "EUN1_3969632824": {
+      "gameCreation": 1782387704317,
+      "participants": {
+        "XAMUaJU0cTFWeviSsOdLLt-ruXHP6m9xt-ke4FqyKHoHMs80oAM0Fj55CO6Ot-_O8-NN0TbyjSe0hA": {
+          "championName": "Yorick",
+          "kills": 2,
+          "deaths": 2,
+          "assists": 7,
+          "win": true
+        }
+      }
+    },
+    "EUN1_3969621709": {
+      "gameCreation": 1782385776502,
+      "participants": {
+        "XAMUaJU0cTFWeviSsOdLLt-ruXHP6m9xt-ke4FqyKHoHMs80oAM0Fj55CO6Ot-_O8-NN0TbyjSe0hA": {
+          "championName": "Vladimir",
+          "kills": 16,
+          "deaths": 2,
+          "assists": 5,
+          "win": true
+        }
+      }
+    },
+    "EUN1_3969610600": {
+      "gameCreation": 1782383581288,
+      "participants": {
+        "XAMUaJU0cTFWeviSsOdLLt-ruXHP6m9xt-ke4FqyKHoHMs80oAM0Fj55CO6Ot-_O8-NN0TbyjSe0hA": {
+          "championName": "Vladimir",
+          "kills": 13,
+          "deaths": 1,
+          "assists": 12,
+          "win": true
+        }
+      }
+    },
+    "EUN1_3969595434": {
+      "gameCreation": 1782380437721,
+      "participants": {
+        "XAMUaJU0cTFWeviSsOdLLt-ruXHP6m9xt-ke4FqyKHoHMs80oAM0Fj55CO6Ot-_O8-NN0TbyjSe0hA": {
+          "championName": "Vladimir",
+          "kills": 7,
+          "deaths": 14,
+          "assists": 8,
+          "win": false
+        }
+      }
+    },
+    "EUN1_3969579870": {
+      "gameCreation": 1782377000658,
+      "participants": {
+        "XAMUaJU0cTFWeviSsOdLLt-ruXHP6m9xt-ke4FqyKHoHMs80oAM0Fj55CO6Ot-_O8-NN0TbyjSe0hA": {
+          "championName": "Akali",
+          "kills": 14,
+          "deaths": 5,
+          "assists": 13,
+          "win": false
+        }
+      }
+    },
+    "EUN1_3969577418": {
+      "gameCreation": 1782375492694,
+      "participants": {
+        "XAMUaJU0cTFWeviSsOdLLt-ruXHP6m9xt-ke4FqyKHoHMs80oAM0Fj55CO6Ot-_O8-NN0TbyjSe0hA": {
+          "championName": "Thresh",
+          "kills": 0,
+          "deaths": 5,
+          "assists": 0,
+          "win": false
+        }
+      }
+    },
+    "EUN1_3969522255": {
+      "gameCreation": 1782343024877,
+      "participants": {
+        "XAMUaJU0cTFWeviSsOdLLt-ruXHP6m9xt-ke4FqyKHoHMs80oAM0Fj55CO6Ot-_O8-NN0TbyjSe0hA": {
+          "championName": "Akali",
+          "kills": 11,
+          "deaths": 10,
+          "assists": 8,
+          "win": false
+        }
+      }
+    },
+    "EUN1_3969502808": {
+      "gameCreation": 1782340675718,
+      "participants": {
+        "XAMUaJU0cTFWeviSsOdLLt-ruXHP6m9xt-ke4FqyKHoHMs80oAM0Fj55CO6Ot-_O8-NN0TbyjSe0hA": {
+          "championName": "Vladimir",
+          "kills": 8,
+          "deaths": 1,
+          "assists": 6,
+          "win": true
+        }
+      }
     }
   }
 }
