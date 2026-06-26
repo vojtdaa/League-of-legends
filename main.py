@@ -4,14 +4,13 @@ from dotenv import load_dotenv
 import os
 import streamlit as st
 
-st.title("League tracker")
+st.title("ranked.gg")
 
 with open("databaze.json", "r") as f:
     databaze = json.load(f)
 
 
 load_dotenv()
-
 API_KEY = os.getenv("API_KEY")
 
 HEADERS = {"X-Riot-Token": API_KEY}
@@ -101,6 +100,9 @@ if st.button("Load"):
         st.error("Wrong region")
         st.stop()
 
+    profileIconId = summoner["profileIconId"]
+    profile_pic_url = f"https://ddragon.leagueoflegends.com/cdn/{ddragon_patch}/img/profileicon/{profileIconId}.png"
+
     url = f"https://{server}.api.riotgames.com/lol/league/v4/entries/by-puuid/{puuid}"
     data = Api_Get(url)
 
@@ -110,7 +112,16 @@ if st.button("Load"):
         if info["queueType"] == "RANKED_SOLO_5x5":
             tier = info["tier"]
             rank = info["rank"]
+            wins = info["wins"]
+            losses = info["losses"]
             leaguePoints = info["leaguePoints"]
+
+    if "player_wins" not in st.session_state:
+        st.session_state.player_wins = wins
+    if "player_losses" not in st.session_state:
+        st.session_state.player_losses = losses
+
+    ranked_winrate = st.session_state.player_wins/(st.session_state.player_wins+st.session_state.player_losses)*100
 
     tier = tier.lower()
     if tier == "unranked":
@@ -131,6 +142,7 @@ if st.button("Load"):
                     <h3 style="color: white; margin: 0;">{tier.capitalize()} {rank}</h3>
                     <p style="color: #aaa; margin: 0;">{leaguePoints} LP</p>
                 </div>
+                <img src="{profile_pic_url}" style="width: 40px; height: 40px;">
             </div>
         </div>
         """,
@@ -157,6 +169,10 @@ if st.button("Load"):
                     <h3 style="color: white; margin: 0;">{tier.capitalize()} {rank}</h3>
                     <p style="color: #aaa; margin: 0;">{leaguePoints} LP</p>
                 </div>
+                <div>
+                    <img src="{profile_pic_url}" style="width: 40px; height: 40px;">
+                    <p style="color: #aaa; margin: 0;">{round(ranked_winrate, 2)}%</p>
+                </div>
             </div>
         </div>
         """,
@@ -164,7 +180,7 @@ if st.button("Load"):
     )
 
 
-    url = f"https://europe.api.riotgames.com/lol/match/v5/matches/by-puuid/{puuid}/ids"
+    url = f"https://europe.api.riotgames.com/lol/match/v5/matches/by-puuid/{puuid}/ids?queue=420"
 
     matches = Api_Get(url)
     st.session_state.api_requests += 1
@@ -179,7 +195,7 @@ if st.button("Load"):
     for i in range(pocet_her):
 
         # pokud jeste neni v databazi, tak ulozi
-        if matches[i] not in databaze["matches"] or puuid not in databaze["matches"][matches[i]]["participants"]:
+        if matches[i] not in databaze["matches"]:
 
             url = f"https://europe.api.riotgames.com/lol/match/v5/matches/{matches[i]}"
                        
@@ -188,6 +204,12 @@ if st.button("Load"):
             st.session_state.api_requests += 1
 
             info = data["info"]
+
+            databaze["matches"][matches[i]] = {
+                "gameCreation": info["gameCreation"],
+
+                "participants": {}
+            }
 
             for player in info["participants"]:
 
@@ -207,32 +229,15 @@ if st.button("Load"):
                     
                     # vypocet KDA
                     kda = round(CountKDA(player["kills"], player["deaths"], player["assists"]), 1)
-
-                    break
-            
-            # vytvori v databazi cely match
-            if matches[i] not in databaze["matches"]:
-                databaze["matches"][matches[i]] = {
-                    "gameCreation": gameCreation,
-
-                    "participants": {
-                        puuid: {
-                            "championName": championName,
-                            "kills": kills,
-                            "deaths": deaths,
-                            "assists": assists,
-                            "win": win}}
+                
+                databaze["matches"][matches[i]]["participants"][player["puuid"]] = {
+                    "riotIdGameName": player["riotIdGameName"],
+                    "championName": player["championName"],
+                    "kills": player["kills"],
+                    "deaths": player["deaths"],
+                    "assists": player["assists"],
+                    "win": player["win"]                   
                 }
-            
-            # pouze prida dalsiho hrace a jeho staty
-            else:
-                databaze["matches"][matches[i]]["participants"][puuid] = {
-                            "championName": championName,
-                            "kills": kills,
-                            "deaths": deaths,
-                            "assists": assists,
-                            "win": win}
-
 
         else:
             st.session_state.nacteno_z_databaze += 1
@@ -258,7 +263,7 @@ if st.button("Load"):
             text_vysledku = "Prohra"
 
         url_ikonky = f"https://ddragon.leagueoflegends.com/cdn/{ddragon_patch}/img/champion/{championName}.png"
-
+       
         with st.container(border=True):
             
             #vytvori barevny prouzek v html
@@ -281,6 +286,42 @@ if st.button("Load"):
                 """, 
                 unsafe_allow_html=True
             )
+
+            players = list(databaze["matches"][matches[i]]["participants"].values())
+
+            with st.expander("All players"):
+                col1, col2 = st.columns([1, 1])
+
+                with col1:
+                    for a in range(5):
+                        name = players[a]['riotIdGameName']
+                        champ = players[a]['championName']
+                        kills = players[a]['kills']
+                        deaths = players[a]['deaths']
+                        assists = players[a]['assists']
+
+                        icon_url = f"https://ddragon.leagueoflegends.com/cdn/{ddragon_patch}/img/champion/{champ}.png"
+
+                        st.markdown(
+                            f'<img src="{icon_url}" style="width:42px; height:42px; border-radius:4px;"> {name} - <b>{kills}/{deaths}/{assists}</b>',
+                                unsafe_allow_html=True
+                        )
+    
+                with col2:
+                     for a in range(5, 10):
+                        name = players[a]['riotIdGameName']
+                        champ = players[a]['championName']
+                        kills = players[a]['kills']
+                        deaths = players[a]['deaths']
+                        assists = players[a]['assists']
+
+                        icon_url = f"https://ddragon.leagueoflegends.com/cdn/{ddragon_patch}/img/champion/{champ}.png"
+
+                        st.markdown(
+                            f'<img src="{icon_url}" style="width:42px; height:42px; border-radius:4px;"> {name} - <b>{kills}/{deaths}/{assists}</b>',
+                                unsafe_allow_html=True
+                        )
+                
 
 
         # barvy KDA <1 <3 <6 >= 6
