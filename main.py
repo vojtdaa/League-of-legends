@@ -19,6 +19,17 @@ HEADERS = {"X-Riot-Token": API_KEY}
 GAME_NAME = st.text_input("Summoner name: ", value="LilYasuoVert", autocomplete="off")
 TAG_LINE = st.text_input("Tag: ", value="eune", autocomplete="off")
 
+region = st.selectbox("Server", ["EUNE", "EUW", "NA", "KR", "BR"])
+server_map = {
+    "EUNE": "eun1",
+    "EUW": "euw1",
+    "NA": "na1",
+    "KR": "kr",
+    "BR": "br1"
+}
+
+server = server_map[region]
+
 if "nacteno_z_databaze" not in st.session_state:
     st.session_state.nacteno_z_databaze = 0
 
@@ -58,6 +69,13 @@ def Api_Get(url):
 def get_latest_patch():
     return requests.get("https://ddragon.leagueoflegends.com/api/versions.json").json()[0]
 
+@st.cache_data
+def GetSummonerByPuuid(puuid, server):
+    url = f"https://{server}.api.riotgames.com/lol/summoner/v4/summoners/by-puuid/{puuid}"
+    r = requests.get(url, headers=HEADERS)
+    return r.status_code, r.json()
+
+
 ddragon_patch = get_latest_patch()
 #------------------------------------------------------
 #------------------------------------------------------
@@ -77,8 +95,13 @@ if st.button("Load"):
     if not puuid:
         st.error("Player not found")
         st.stop()
+    
+    status, summoner = GetSummonerByPuuid(puuid, server)
+    if status == 404:
+        st.error("Wrong region")
+        st.stop()
 
-    url = f"https://eun1.api.riotgames.com/lol/league/v4/entries/by-puuid/{puuid}"
+    url = f"https://{server}.api.riotgames.com/lol/league/v4/entries/by-puuid/{puuid}"
     data = Api_Get(url)
 
     tier, rank, leaguePoints = "unranked", "", 0
@@ -146,6 +169,9 @@ if st.button("Load"):
     matches = Api_Get(url)
     st.session_state.api_requests += 1
 
+    if not matches:
+        st.write("No games this season")
+        st.stop()
 
     if "pocet_vyher" not in st.session_state:
         st.session_state.pocet_vyher = 0
