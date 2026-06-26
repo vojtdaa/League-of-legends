@@ -116,12 +116,8 @@ if st.button("Load"):
             losses = info["losses"]
             leaguePoints = info["leaguePoints"]
 
-    if "player_wins" not in st.session_state:
-        st.session_state.player_wins = wins
-    if "player_losses" not in st.session_state:
-        st.session_state.player_losses = losses
 
-    ranked_winrate = st.session_state.player_wins/(st.session_state.player_wins+st.session_state.player_losses)*100
+    ranked_winrate = wins/(wins+losses)*100
 
     tier = tier.lower()
     if tier == "unranked":
