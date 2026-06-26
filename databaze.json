@@ -1208,6 +1208,18 @@
           "win": false
         }
       }
+    },
+    "EUN1_3969959408": {
+      "gameCreation": 1782426042007,
+      "participants": {
+        "XAMUaJU0cTFWeviSsOdLLt-ruXHP6m9xt-ke4FqyKHoHMs80oAM0Fj55CO6Ot-_O8-NN0TbyjSe0hA": {
+          "championName": "Ezreal",
+          "kills": 2,
+          "deaths": 6,
+          "assists": 2,
+          "win": false
+        }
+      }
     }
   }
 }
