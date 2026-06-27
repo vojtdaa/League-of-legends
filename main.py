@@ -107,7 +107,7 @@ if st.button("Load"):
     data = Api_Get(url)
 
     tier, rank, leaguePoints = "unranked", "", 0
-
+    wins, losses = None, None
     for info in data:
         if info["queueType"] == "RANKED_SOLO_5x5":
             tier = info["tier"]
@@ -117,8 +117,11 @@ if st.button("Load"):
             leaguePoints = info["leaguePoints"]
 
 
-    ranked_winrate = wins/(wins+losses)*100
-
+    if wins or losses:
+        ranked_winrate = wins/(wins+losses)*100
+    else:
+        ranked_winrate = None
+        
     tier = tier.lower()
     if tier == "unranked":
         st.markdown(
