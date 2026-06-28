@@ -11,14 +11,29 @@ with open("databaze.json", "r") as f:
 
 
 load_dotenv()
+
 API_KEY = os.getenv("API_KEY")
 
 HEADERS = {"X-Riot-Token": API_KEY}
 
-GAME_NAME = st.text_input("Summoner name: ", value="LilYasuoVert", autocomplete="off")
-TAG_LINE = st.text_input("Tag: ", value="eune", autocomplete="off")
+
+
+NICK = (st.text_input("Summoner name and tag:", value="LilYasuoVert#eune", autocomplete="off"))
 
 region = st.selectbox("Server", ["EUNE", "EUW", "NA", "KR", "BR"])
+
+Load_but = st.button("Load")
+
+if  NICK.count("#") != 1:
+    st.error("Zadej nick#tag")
+    st.stop()
+
+GAME_NAME, TAG_LINE = NICK.split("#")
+
+if " " in NICK:
+    GAME_NAME = GAME_NAME.strip()
+    TAG_LINE = TAG_LINE.strip()
+
 server_map = {
     "EUNE": "eun1",
     "EUW": "euw1",
@@ -79,7 +94,7 @@ ddragon_patch = get_latest_patch()
 #------------------------------------------------------
 #------------------------------------------------------
 
-if st.button("Load"):
+if Load_but:
     # pokud neni vyplnene jmeno nebo tag tak vyhodi error
     if not GAME_NAME or not TAG_LINE:
         st.error("Fill the Summener name and Tag!")
@@ -108,6 +123,7 @@ if st.button("Load"):
 
     tier, rank, leaguePoints = "unranked", "", 0
     wins, losses = None, None
+    
     for info in data:
         if info["queueType"] == "RANKED_SOLO_5x5":
             tier = info["tier"]
@@ -264,7 +280,7 @@ if st.button("Load"):
                 text_vysledku = "Prohra"
 
             url_ikonky = f"https://ddragon.leagueoflegends.com/cdn/{ddragon_patch}/img/champion/{championName}.png"
-                        
+                         
             #vytvori barevny prouzek v html
             st.markdown(
                 f"""
@@ -291,35 +307,28 @@ if st.button("Load"):
             with st.expander("All players"):
                 col1, col2 = st.columns([1, 1])
 
+                def AllPlayers(a):
+                    name = players[a]['riotIdGameName']
+                    champ = players[a]['championName']
+                    kills = players[a]['kills']
+                    deaths = players[a]['deaths']
+                    assists = players[a]['assists']
+
+                    icon_url = f"https://ddragon.leagueoflegends.com/cdn/{ddragon_patch}/img/champion/{champ}.png"
+                    st.markdown(
+                        f'<img src="{icon_url}" style="width:42px; height:42px; border-radius:4px;"> {name} - <b>{kills}/{deaths}/{assists}</b>',
+                            unsafe_allow_html=True
+                    )
+                    return
+
                 with col1:
                     for a in range(5):
-                        name = players[a]['riotIdGameName']
-                        champ = players[a]['championName']
-                        kills = players[a]['kills']
-                        deaths = players[a]['deaths']
-                        assists = players[a]['assists']
-
-                        icon_url = f"https://ddragon.leagueoflegends.com/cdn/{ddragon_patch}/img/champion/{champ}.png"
-
-                        st.markdown(
-                            f'<img src="{icon_url}" style="width:42px; height:42px; border-radius:4px;"> {name} - <b>{kills}/{deaths}/{assists}</b>',
-                                unsafe_allow_html=True
-                        )
+                        AllPlayers(a)
 
                 with col2:
                     for a in range(5, 10):
-                        name = players[a]['riotIdGameName']
-                        champ = players[a]['championName']
-                        kills = players[a]['kills']
-                        deaths = players[a]['deaths']
-                        assists = players[a]['assists']
-
-                        icon_url = f"https://ddragon.leagueoflegends.com/cdn/{ddragon_patch}/img/champion/{champ}.png"
-
-                        st.markdown(
-                            f'<img src="{icon_url}" style="width:42px; height:42px; border-radius:4px;"> {name} - <b>{kills}/{deaths}/{assists}</b>',
-                                unsafe_allow_html=True
-                        )
+                        AllPlayers(a)
+                        
                 
 
 
