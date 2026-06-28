@@ -185,86 +185,86 @@ if st.button("Load"):
     st.session_state.api_requests += 1
 
     if not matches:
-        st.write("No games this season")
+        with st.container(border=True):
+            st.markdown("**No games this season**")
         st.stop()
 
     if "pocet_vyher" not in st.session_state:
         st.session_state.pocet_vyher = 0
 
-    for i in range(pocet_her):
+    with st.container(border=True):
+        for i in range(pocet_her):
 
-        # pokud jeste neni v databazi, tak ulozi
-        if matches[i] not in databaze["matches"]:
+            # pokud jeste neni v databazi, tak ulozi
+            if matches[i] not in databaze["matches"]:
 
-            url = f"https://europe.api.riotgames.com/lol/match/v5/matches/{matches[i]}"
-                       
-            data = Api_Get(url)
+                url = f"https://europe.api.riotgames.com/lol/match/v5/matches/{matches[i]}"
+                        
+                data = Api_Get(url)
 
-            st.session_state.api_requests += 1
+                st.session_state.api_requests += 1
 
-            info = data["info"]
+                info = data["info"]
 
-            databaze["matches"][matches[i]] = {
-                "gameCreation": info["gameCreation"],
+                databaze["matches"][matches[i]] = {
+                    "gameCreation": info["gameCreation"],
 
-                "participants": {}
-            }
-
-            for player in info["participants"]:
-
-                # hleda zvoleneho hrace
-                if player["puuid"] == puuid:
-
-                    # vypocita pocet vyher
-                    if player["win"]:
-                        st.session_state.pocet_vyher += 1
-
-                    championName = player["championName"]
-                    kills = player["kills"]
-                    deaths = player["deaths"]
-                    assists = player["assists"]
-                    win = player["win"]
-                    gameCreation = info["gameCreation"]
-                    
-                    # vypocet KDA
-                    kda = round(CountKDA(player["kills"], player["deaths"], player["assists"]), 1)
-                
-                databaze["matches"][matches[i]]["participants"][player["puuid"]] = {
-                    "riotIdGameName": player["riotIdGameName"],
-                    "championName": player["championName"],
-                    "kills": player["kills"],
-                    "deaths": player["deaths"],
-                    "assists": player["assists"],
-                    "win": player["win"]                   
+                    "participants": {}
                 }
 
-        else:
-            st.session_state.nacteno_z_databaze += 1
-            championName = databaze["matches"][matches[i]]["participants"][puuid]["championName"]
-            kills = databaze["matches"][matches[i]]["participants"][puuid]["kills"]
-            deaths = databaze["matches"][matches[i]]["participants"][puuid]["deaths"]
-            assists = databaze["matches"][matches[i]]["participants"][puuid]["assists"]
-            win = databaze["matches"][matches[i]]["participants"][puuid]["win"]
+                for player in info["participants"]:
 
-            # vypocita pocet vyher
-            if win == True:
-                st.session_state.pocet_vyher += 1
+                    # hleda zvoleneho hrace
+                    if player["puuid"] == puuid:
 
-            # vypocet KDA
-            kda = round(CountKDA(kills, deaths, assists), 1)
+                        # vypocita pocet vyher
+                        if player["win"]:
+                            st.session_state.pocet_vyher += 1
 
-        # vytvori barvu prouzku
-        if win:
-            barva_prouzku = "#28a745"
-            text_vysledku = "Výhra"
-        else:
-            barva_prouzku = "#dc3545"
-            text_vysledku = "Prohra"
+                        championName = player["championName"]
+                        kills = player["kills"]
+                        deaths = player["deaths"]
+                        assists = player["assists"]
+                        win = player["win"]
+                        gameCreation = info["gameCreation"]
+                        
+                        # vypocet KDA
+                        kda = round(CountKDA(player["kills"], player["deaths"], player["assists"]), 1)
+                    
+                    databaze["matches"][matches[i]]["participants"][player["puuid"]] = {
+                        "riotIdGameName": player["riotIdGameName"],
+                        "championName": player["championName"],
+                        "kills": player["kills"],
+                        "deaths": player["deaths"],
+                        "assists": player["assists"],
+                        "win": player["win"]                   
+                    }
 
-        url_ikonky = f"https://ddragon.leagueoflegends.com/cdn/{ddragon_patch}/img/champion/{championName}.png"
-       
-        with st.container(border=True):
-            
+            else:
+                st.session_state.nacteno_z_databaze += 1
+                championName = databaze["matches"][matches[i]]["participants"][puuid]["championName"]
+                kills = databaze["matches"][matches[i]]["participants"][puuid]["kills"]
+                deaths = databaze["matches"][matches[i]]["participants"][puuid]["deaths"]
+                assists = databaze["matches"][matches[i]]["participants"][puuid]["assists"]
+                win = databaze["matches"][matches[i]]["participants"][puuid]["win"]
+
+                # vypocita pocet vyher
+                if win == True:
+                    st.session_state.pocet_vyher += 1
+
+                # vypocet KDA
+                kda = round(CountKDA(kills, deaths, assists), 1)
+
+            # vytvori barvu prouzku
+            if win:
+                barva_prouzku = "#28a745"
+                text_vysledku = "Výhra"
+            else:
+                barva_prouzku = "#dc3545"
+                text_vysledku = "Prohra"
+
+            url_ikonky = f"https://ddragon.leagueoflegends.com/cdn/{ddragon_patch}/img/champion/{championName}.png"
+                        
             #vytvori barevny prouzek v html
             st.markdown(
                 f"""
@@ -305,9 +305,9 @@ if st.button("Load"):
                             f'<img src="{icon_url}" style="width:42px; height:42px; border-radius:4px;"> {name} - <b>{kills}/{deaths}/{assists}</b>',
                                 unsafe_allow_html=True
                         )
-    
+
                 with col2:
-                     for a in range(5, 10):
+                    for a in range(5, 10):
                         name = players[a]['riotIdGameName']
                         champ = players[a]['championName']
                         kills = players[a]['kills']
