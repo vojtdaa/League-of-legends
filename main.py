@@ -95,10 +95,14 @@ def get_champion_list():
     r = requests.get(url)
     return r.json()["data"]
 
+@st.cache_data                 
+def MostPlayedWith(players):
+    return max(players, key=players.get)
 
+ddragon_patch = get_latest_patch()
 champion_data = get_champion_list()
 champ_id_map = {v["key"]: v["id"] for v in champion_data.values()} 
-ddragon_patch = get_latest_patch()
+
 #------------------------------------------------------
 #------------------------------------------------------
 
@@ -108,6 +112,7 @@ if Load_but:
         st.error("Fill the Summener name and Tag!")
         st.stop()
 
+    st.session_state.last_games_players = {}
     st.session_state.pocet_vyher = 0
     st.session_state.api_requests = 0
     st.session_state.nacteno_z_databaze = 0
@@ -313,6 +318,9 @@ if Load_but:
             )
 
             players = list(databaze["matches"][matches[i]]["participants"].values())
+                
+            if "last_games_players" not in st.session_state:
+                st.session_state.last_games_players = {}
 
             with st.expander("All players"):
                 col1, col2 = st.columns([1, 1])
@@ -323,6 +331,11 @@ if Load_but:
                     kills = players[a]['kills']
                     deaths = players[a]['deaths']
                     assists = players[a]['assists']
+
+                    if name in st.session_state.last_games_players:
+                        st.session_state.last_games_players[name] += 1
+                    elif name != GAME_NAME:
+                        st.session_state.last_games_players[name] = 1
 
                     champ_key = next((v["id"] for v in champion_data.values() if v["id"].lower() == champ.lower()), champ)
        
@@ -340,8 +353,13 @@ if Load_but:
                 with col2:
                     for a in range(5, 10):
                         AllPlayers(a)
-                        
-                
+
+    
+    
+    most_games_played_with = MostPlayedWith(st.session_state.last_games_players)
+
+    st.write(f"Best duo: {most_games_played_with}")
+
 
     # vypocita a vypise WR (barevne)
     dnesni_winrate = round(st.session_state.pocet_vyher/pocet_her*100, 1)
