@@ -89,7 +89,15 @@ def GetSummonerByPuuid(puuid, server):
     r = requests.get(url, headers=HEADERS)
     return r.status_code, r.json()
 
+@st.cache_data
+def get_champion_list():
+    url = f"https://ddragon.leagueoflegends.com/cdn/{ddragon_patch}/data/en_US/champion.json"
+    r = requests.get(url)
+    return r.json()["data"]
 
+
+champion_data = get_champion_list()
+champ_id_map = {v["key"]: v["id"] for v in champion_data.values()} 
 ddragon_patch = get_latest_patch()
 #------------------------------------------------------
 #------------------------------------------------------
@@ -279,7 +287,9 @@ if Load_but:
                 barva_prouzku = "#dc3545"
                 text_vysledku = "Prohra"
 
-            url_ikonky = f"https://ddragon.leagueoflegends.com/cdn/{ddragon_patch}/img/champion/{championName}.png"
+            champ_key = next((v["id"] for v in champion_data.values() if v["id"].lower() == championName.lower()), championName)
+            url_ikonky = f"https://ddragon.leagueoflegends.com/cdn/{ddragon_patch}/img/champion/{champ_key}.png"
+            
                          
             #vytvori barevny prouzek v html
             st.markdown(
@@ -314,9 +324,11 @@ if Load_but:
                     deaths = players[a]['deaths']
                     assists = players[a]['assists']
 
-                    icon_url = f"https://ddragon.leagueoflegends.com/cdn/{ddragon_patch}/img/champion/{champ}.png"
+                    champ_key = next((v["id"] for v in champion_data.values() if v["id"].lower() == champ.lower()), champ)
+       
+                    url_ikonky = f"https://ddragon.leagueoflegends.com/cdn/{ddragon_patch}/img/champion/{champ_key}.png"
                     st.markdown(
-                        f'<img src="{icon_url}" style="width:42px; height:42px; border-radius:4px;"> {name} - <b>{kills}/{deaths}/{assists}</b>',
+                        f'<img src="{url_ikonky}" style="width:42px; height:42px; border-radius:4px;"> {name} - <b>{kills}/{deaths}/{assists}</b>',
                             unsafe_allow_html=True
                     )
                     return
@@ -331,12 +343,8 @@ if Load_but:
                         
                 
 
-
-        # barvy KDA <1 <3 <6 >= 6
-
     # vypocita a vypise WR (barevne)
     dnesni_winrate = round(st.session_state.pocet_vyher/pocet_her*100, 1)
-
     st.write(f"Pocet vyher: {st.session_state.pocet_vyher}")
     st.write(f"Winrate techto zapasu: :green[{dnesni_winrate}%]" if dnesni_winrate > 50 else f"Winrate techto zapasu: :red[{dnesni_winrate}%]")
     st.write(f"API nacteno: {st.session_state.api_requests}")

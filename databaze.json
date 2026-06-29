@@ -3654,6 +3654,856 @@
           "win": true
         }
       }
+    },
+    "EUN1_3971356532": {
+      "gameCreation": 1782702030263,
+      "participants": {
+        "hxrXuSS8K76YlnRIeJTWI3ZpBqKZcb9gvGWyzkZE7zL0dCri0DF1ZVqdzSk43SEkstU6LVs9PIBZzg": {
+          "riotIdGameName": "Ast3r1x420",
+          "championName": "Heimerdinger",
+          "kills": 5,
+          "deaths": 5,
+          "assists": 4,
+          "win": true
+        },
+        "ie4ZFtsAotKTl63ftRPoij2mBoNBKWeV_OPez_YVYfcS03m8_uMEmcmNlS0K9yhq7rIoIV5T9yO26w": {
+          "riotIdGameName": "MadBabyMaker14",
+          "championName": "Darius",
+          "kills": 9,
+          "deaths": 7,
+          "assists": 8,
+          "win": true
+        },
+        "pzT35_vJuBlWoFc-o2qhzx-k1ceREjI69hPhG9JB5pOCbfOb2_F4oziodDDFGO9bqPPAkTwuF74a1A": {
+          "riotIdGameName": "\u0627\u0644\u0633\u064a\u062f \u0627\u0644\u0628\u062f\u0648\u064a",
+          "championName": "Naafiri",
+          "kills": 13,
+          "deaths": 2,
+          "assists": 13,
+          "win": true
+        },
+        "v7P0HgHFn1axpsnri8lWxfGl6N83mlDfUh1Fhwsv5Dka4ASp-oey8WqyaGiTWC7Ng_SmhMKGr_66Mw": {
+          "riotIdGameName": "Avi3m",
+          "championName": "Tristana",
+          "kills": 14,
+          "deaths": 6,
+          "assists": 6,
+          "win": true
+        },
+        "UdBhJlGeJL4sSJsV6zQEJsjgzWUWoUWX5BjKxte4p-OjO020tTAmXQrsatgGxwz5PFIm9NPCP-vBOQ": {
+          "riotIdGameName": "niez\u0142ystrzelec",
+          "championName": "FiddleSticks",
+          "kills": 4,
+          "deaths": 5,
+          "assists": 19,
+          "win": true
+        },
+        "DdQqJxS9eu8IHKwOijX1Gpk0-0POr6gVaR9Qg4AM23Re7GsQnOStHwDlTX8lKsuUS7uKkZvG2b4xyg": {
+          "riotIdGameName": "RoastMeSenpai",
+          "championName": "Shen",
+          "kills": 2,
+          "deaths": 6,
+          "assists": 11,
+          "win": false
+        },
+        "dfM8_9f16ArHBUDgKliaeec7kOPAeUbCyMeD1XA9WFwgYXBu7H0RWYiXyETsfJDsgpH6QWg72l_EkA": {
+          "riotIdGameName": "btaki",
+          "championName": "Aatrox",
+          "kills": 2,
+          "deaths": 11,
+          "assists": 11,
+          "win": false
+        },
+        "2Rof8XaLjmh_TXdG_zuAanLX-ipXTWVW1hCz3ghYQlChI0Ym7a34hK7tkEvgO46foBbejdqbPHf8Lw": {
+          "riotIdGameName": "Do\u00f1a Venenosa",
+          "championName": "Syndra",
+          "kills": 11,
+          "deaths": 6,
+          "assists": 8,
+          "win": false
+        },
+        "6G7GHhBFcF9CGGqOk9NSptbveltFCKFr4O-QUTRzinQqh3utsmBlTEms8wY6H6wAZ0-GW6LftKCrxw": {
+          "riotIdGameName": "ahmedasoo",
+          "championName": "Kaisa",
+          "kills": 9,
+          "deaths": 8,
+          "assists": 4,
+          "win": false
+        },
+        "2ON33qQCE5EVxEeusqHS0B9U36_7ThxlReP1H0tEmSyZFlnx0d9599uOedppp0elb8N9m7Ex6FYY2w": {
+          "riotIdGameName": "iCyou",
+          "championName": "Morgana",
+          "kills": 1,
+          "deaths": 14,
+          "assists": 11,
+          "win": false
+        }
+      }
+    },
+    "EUN1_3971355443": {
+      "gameCreation": 1782700197442,
+      "participants": {
+        "aSEd2nhT5xOa11VJGDR8Werzw0UUcrrsf7-bGW5ivAoU_wIIk65Fx5mtpdWHo-Z49QPrL1x-3b7Nmg": {
+          "riotIdGameName": "Falx",
+          "championName": "Jax",
+          "kills": 8,
+          "deaths": 10,
+          "assists": 1,
+          "win": false
+        },
+        "evNtJBzMuRyfFnYytxgZzJ8yWw8mGXw41pO_4kU2dmlbxvdXyRF5DIww7iQ3LgZ5CoQBhd1aI1XJEA": {
+          "riotIdGameName": "DragonDiIdough",
+          "championName": "Naafiri",
+          "kills": 4,
+          "deaths": 5,
+          "assists": 2,
+          "win": false
+        },
+        "2ON33qQCE5EVxEeusqHS0B9U36_7ThxlReP1H0tEmSyZFlnx0d9599uOedppp0elb8N9m7Ex6FYY2w": {
+          "riotIdGameName": "iCyou",
+          "championName": "Aurora",
+          "kills": 1,
+          "deaths": 4,
+          "assists": 0,
+          "win": false
+        },
+        "dzzTfKJHyFR3AjV9MZBLnf2_H4u2xJD4JByjB1CkUy7_4mr85RuI-o-vya1b_E686LkP4lXhTUlnpw": {
+          "riotIdGameName": "Demonowaty",
+          "championName": "Ashe",
+          "kills": 5,
+          "deaths": 8,
+          "assists": 4,
+          "win": false
+        },
+        "gAjoCc7N9QR-V1560FrVwk06NdKU0p2JY6Jll9T84K7gbdTizMEDejcaDUeKyfIbfs3wyvv7VpwBng": {
+          "riotIdGameName": "WetGothWoman",
+          "championName": "Soraka",
+          "kills": 0,
+          "deaths": 6,
+          "assists": 9,
+          "win": false
+        },
+        "XA6uZTexmp7KH1aAuGisguSze7wAyD3RREBueLVYsb3EvSk1miQRS2Ddo4C75kDcknTLAL2NCgpK4g": {
+          "riotIdGameName": "kiss",
+          "championName": "Volibear",
+          "kills": 6,
+          "deaths": 7,
+          "assists": 9,
+          "win": true
+        },
+        "UdBhJlGeJL4sSJsV6zQEJsjgzWUWoUWX5BjKxte4p-OjO020tTAmXQrsatgGxwz5PFIm9NPCP-vBOQ": {
+          "riotIdGameName": "niez\u0142ystrzelec",
+          "championName": "Sylas",
+          "kills": 7,
+          "deaths": 1,
+          "assists": 7,
+          "win": true
+        },
+        "TbJ_lUrZvAkWaVjMAKks1yVZ1rDyJCZrZK9VvF9n3rab5GCyMxegzMKN0daa9GXusHnlJAaPdp-L0A": {
+          "riotIdGameName": "xSrllex",
+          "championName": "Veigar",
+          "kills": 6,
+          "deaths": 1,
+          "assists": 5,
+          "win": true
+        },
+        "uQ9e8UzbqQbqvKKRMOrwt72xC3Yi7VWnpiS_d76zZJyfr0DyWJh-CUdXLYcNd4GmddV2mvLqwIMy3A": {
+          "riotIdGameName": "AnihalatorZydow",
+          "championName": "Caitlyn",
+          "kills": 11,
+          "deaths": 4,
+          "assists": 4,
+          "win": true
+        },
+        "z32AA8gmDj_nrnLRn2kreeMXTDz5vRaC31Msyx5k5VeixfLnyTSxGOOp8R6j7n6y8Brs-0AVYL_dsQ": {
+          "riotIdGameName": "Sz\u00e1raz",
+          "championName": "Bard",
+          "kills": 3,
+          "deaths": 5,
+          "assists": 16,
+          "win": true
+        }
+      }
+    },
+    "EUN1_3971348868": {
+      "gameCreation": 1782697104720,
+      "participants": {
+        "sr7kfsUlmMBBgZiYE4IIxSo0Mt6ALEE92wG7V9J5JDM9e-0T4Lw53nFGl_YbPvGV8GDp56-Tsx-EwQ": {
+          "riotIdGameName": "TP link",
+          "championName": "Shen",
+          "kills": 2,
+          "deaths": 9,
+          "assists": 9,
+          "win": true
+        },
+        "xxCArDjRfPfG4ZrMZvN1rHlus6t42ChBHLjZzcOd0oRudGPwC7aiEuxwZw3uETAkyCOupj1umhgYSQ": {
+          "riotIdGameName": "Kubi2137",
+          "championName": "Sejuani",
+          "kills": 4,
+          "deaths": 5,
+          "assists": 13,
+          "win": true
+        },
+        "X8rAsYzkHqC4NV0QlS_39WGK1Y8q1rVisg0hdrbH-aKT4jUDQtuw4AW1pZ_FnoH_bcXDFg_dHdXnYA": {
+          "riotIdGameName": "Vore Me Warwick",
+          "championName": "Akali",
+          "kills": 11,
+          "deaths": 7,
+          "assists": 4,
+          "win": true
+        },
+        "SitrbR9HAZfsiNTUkA8iYoZTqD2KFgexv6F-4exzXq9Uop6P-p1Idk6rD9GQOyNAjeYtrnK7G8rLXQ": {
+          "riotIdGameName": "Surimi na",
+          "championName": "Zeri",
+          "kills": 10,
+          "deaths": 16,
+          "assists": 7,
+          "win": true
+        },
+        "UdBhJlGeJL4sSJsV6zQEJsjgzWUWoUWX5BjKxte4p-OjO020tTAmXQrsatgGxwz5PFIm9NPCP-vBOQ": {
+          "riotIdGameName": "niez\u0142ystrzelec",
+          "championName": "Trundle",
+          "kills": 8,
+          "deaths": 5,
+          "assists": 7,
+          "win": true
+        },
+        "hjS1c7QVjaoUvaJRl7qRVZ0mDRJaU9NqxXWdHZ3BRULV1j-O8lWbtxksbbWvWS2LmnjFOZ-nNjYPwQ": {
+          "riotIdGameName": "Mellki",
+          "championName": "Camille",
+          "kills": 9,
+          "deaths": 6,
+          "assists": 7,
+          "win": false
+        },
+        "1n2qu2o6PHxHc2tvt6AyEzUmgKV24_5hax3WbT_c_S0PLYMpTgW17ql_RyxCHWopoehlZpVsRzKTxw": {
+          "riotIdGameName": "\u039c\u03a0\u039f\u039b\u039f\u039b\u0391\u03a3",
+          "championName": "Zed",
+          "kills": 6,
+          "deaths": 6,
+          "assists": 12,
+          "win": false
+        },
+        "p8DoNauXgKQB1y6fLMhophRJJuaGm6WDAce4Kr5G1fKomH-OEfikcyh5r5A_qOD5hnEwzq6V6Qd28Q": {
+          "riotIdGameName": "Endureth Goddess",
+          "championName": "Lissandra",
+          "kills": 6,
+          "deaths": 7,
+          "assists": 6,
+          "win": false
+        },
+        "peluEEREPD4Nhj1egKHhH9Un8Zp6kma_LFgfGNvPVpR_0cWL9wcQ4K2-fVmeCCz5942S2ofg9CxyZA": {
+          "riotIdGameName": "ElaSt\u03bfMenidi",
+          "championName": "Kaisa",
+          "kills": 13,
+          "deaths": 7,
+          "assists": 11,
+          "win": false
+        },
+        "MLy67igG8-O3GhaxjO3oFMPNLvDMdGn9X2WrLNU1oR1sDeyihSQsQ7_qINE84S6VNwa_GBpYhtu2ig": {
+          "riotIdGameName": "4Knikoo",
+          "championName": "Pyke",
+          "kills": 8,
+          "deaths": 9,
+          "assists": 11,
+          "win": false
+        }
+      }
+    },
+    "EUN1_3971349144": {
+      "gameCreation": 1782694678603,
+      "participants": {
+        "Xm5XU1fLADnECYkZpZlF47s47XLHZnmBjWKkcD5LJ8DdjCJ3dUJ5aCx3vN0vH4kFyu1JecnjjbgQOw": {
+          "riotIdGameName": "Miczer12",
+          "championName": "Darius",
+          "kills": 3,
+          "deaths": 4,
+          "assists": 4,
+          "win": true
+        },
+        "NXR7CqjeQlxqfNym3xrXy5dq2xnAi_sgn9ytfVJ2ngXPryzEStt_85QEDhAbBeVZmQLZFkFFkcrvbQ": {
+          "riotIdGameName": "Take My EXhauSt",
+          "championName": "Locke",
+          "kills": 18,
+          "deaths": 2,
+          "assists": 2,
+          "win": true
+        },
+        "kQeYcoJ8MTjxOIHpjXVYe6kb9yr06y1IjfJ_8V2m_siIpVrIyvmtpvwwmUphNZsznidpWcTiMQDgIQ": {
+          "riotIdGameName": "Baldsuo",
+          "championName": "Lissandra",
+          "kills": 5,
+          "deaths": 3,
+          "assists": 10,
+          "win": true
+        },
+        "AXyAHSAN2-APB6xDl7_YebxmtdsXm-VaJsif8qwY--wrnltybMlGMvTCUwoyXY-c6vbhZSZ9TgGbIw": {
+          "riotIdGameName": "pytonek03",
+          "championName": "Vayne",
+          "kills": 10,
+          "deaths": 2,
+          "assists": 0,
+          "win": true
+        },
+        "kaivRMr7S1O1ZBcdjroq3RpXJrgv7P394XzdtZk2vGOOCTE1aR8PdYcdaMgh8bE9GPCjGnk12F45mQ": {
+          "riotIdGameName": "demon mokotowski",
+          "championName": "Lulu",
+          "kills": 2,
+          "deaths": 2,
+          "assists": 14,
+          "win": true
+        },
+        "b5637iJu_-PK6Rp-JO1lTPHiGpD80TavVoOx3nYrTMOYO2tdOmxN8Mvi3Tp_J7ed_7JZu9uGiCcL3w": {
+          "riotIdGameName": "Kyoko Kirigiri",
+          "championName": "Katarina",
+          "kills": 2,
+          "deaths": 10,
+          "assists": 7,
+          "win": false
+        },
+        "1n-oc9qtyycYBVkmiEXyZsvlhewdX9n1qSGHJvHJQXqGZOdV334-mkmkOSItkhXTlboTpMau-tj1fQ": {
+          "riotIdGameName": "Gank od starej",
+          "championName": "Ekko",
+          "kills": 4,
+          "deaths": 8,
+          "assists": 2,
+          "win": false
+        },
+        "RcUvtlFqe3YqldcK8UI-7_IQ4A5J_x_76bMDdEFByaINZc9zUssyo_Fe_TwZElhzHIOdmXPtzDax9w": {
+          "riotIdGameName": "hydradamian",
+          "championName": "Naafiri",
+          "kills": 2,
+          "deaths": 7,
+          "assists": 5,
+          "win": false
+        },
+        "0uQeQqxIGTwOsLV66so6-ulo5M8GZqf1JUbiFroW5lJUazny_3510gzDNMdehYg48r1q4yuwHEppUw": {
+          "riotIdGameName": "SC LR X D",
+          "championName": "Varus",
+          "kills": 3,
+          "deaths": 7,
+          "assists": 1,
+          "win": false
+        },
+        "UdBhJlGeJL4sSJsV6zQEJsjgzWUWoUWX5BjKxte4p-OjO020tTAmXQrsatgGxwz5PFIm9NPCP-vBOQ": {
+          "riotIdGameName": "niez\u0142ystrzelec",
+          "championName": "Yasuo",
+          "kills": 2,
+          "deaths": 6,
+          "assists": 3,
+          "win": false
+        }
+      }
+    },
+    "EUN1_3971344321": {
+      "gameCreation": 1782692763692,
+      "participants": {
+        "wwSUL57YKkYZtrR8QgRP_8a95EceJULppOySP4K3g8PL6Dd2ZWSWZu-iMZNNJM3M5JwkOrFjzyNHYQ": {
+          "riotIdGameName": "xVINERI13x",
+          "championName": "Renekton",
+          "kills": 0,
+          "deaths": 13,
+          "assists": 1,
+          "win": false
+        },
+        "h2S9M8CmLTG9bwOEN9vjeMTKdCEqihbF-4_mCfWpBN8ZvZ0Tw0AekYlCyEcgGdrqi_9_P9vHdOCQWw": {
+          "riotIdGameName": "\u5ddb\u5ddb\u5ddb\u5ddb\u5ddb\u5ddb\u5ddb\u5ddb\u5ddb\u5ddb\u5ddb\u5ddb\u5ddb\u5ddb\u5ddb\u5ddb",
+          "championName": "Zaahen",
+          "kills": 1,
+          "deaths": 7,
+          "assists": 2,
+          "win": false
+        },
+        "FL9NccTj3Ednt3giGBhO8eX0ztGtpLBI2RkLaD0xAtV-cko5vxKzl_qfW8lXRegzMmWzP_PGIgi7sg": {
+          "riotIdGameName": "DeathWarlord2008",
+          "championName": "Ahri",
+          "kills": 6,
+          "deaths": 9,
+          "assists": 0,
+          "win": false
+        },
+        "o0Hkwe6gdG0ptUkKWYVxIEIBhHARZnlqd6WqKw7TLuQG7-9NXLaJleV3OvlvtSV720UZLtTF3uQVSw": {
+          "riotIdGameName": "otokas",
+          "championName": "Seraphine",
+          "kills": 1,
+          "deaths": 5,
+          "assists": 7,
+          "win": false
+        },
+        "UdBhJlGeJL4sSJsV6zQEJsjgzWUWoUWX5BjKxte4p-OjO020tTAmXQrsatgGxwz5PFIm9NPCP-vBOQ": {
+          "riotIdGameName": "niez\u0142ystrzelec",
+          "championName": "Volibear",
+          "kills": 3,
+          "deaths": 3,
+          "assists": 5,
+          "win": false
+        },
+        "fyl-rMZfWQMRH_tTpylI1AOg4rwDWtFecU_KejyclVhDPY7SLpI6U1rpJNsDcd8LuYHgeTpuoEcAEw": {
+          "riotIdGameName": "prasetina8",
+          "championName": "Kayle",
+          "kills": 13,
+          "deaths": 0,
+          "assists": 3,
+          "win": true
+        },
+        "TheE-0ZHqmJrOgYthDe0w31UKSEBJZQbJ8uWp-E3anxpNO6GCtRhQDCvW4EFABtfR9ZOWGr7uMweYg": {
+          "riotIdGameName": "DUSK AND DAWN",
+          "championName": "Ekko",
+          "kills": 6,
+          "deaths": 1,
+          "assists": 5,
+          "win": true
+        },
+        "3bgA6slRjmk_FvDaRV68-kO-Rf6InJ7-tF18bKafv97B1LwGgdC7XGi6viSaV9mcvytoYxJR_Cdq6A": {
+          "riotIdGameName": "IM ThE CoOok",
+          "championName": "Zed",
+          "kills": 13,
+          "deaths": 5,
+          "assists": 0,
+          "win": true
+        },
+        "GZu3MFeyRitEwCmqY16lzBets4tf8qA0QXdCMDkO9gMaZqOCMy10NZnYQE3PbSWjQjcAy8mZ5XFzcg": {
+          "riotIdGameName": "SuperJorick",
+          "championName": "Kaisa",
+          "kills": 4,
+          "deaths": 4,
+          "assists": 3,
+          "win": true
+        },
+        "ppJG3VIJzOrwsds8gyXj4WlbTYOn3vxmExaM50KiABFm7MPGWYxyfCM0V_85dXK0H7WN8qsiMTdBcw": {
+          "riotIdGameName": "Yegorchik",
+          "championName": "Renata",
+          "kills": 1,
+          "deaths": 1,
+          "assists": 13,
+          "win": true
+        }
+      }
+    },
+    "EUN1_3971336444": {
+      "gameCreation": 1782690766349,
+      "participants": {
+        "nzk2ASWEAB6bQ4-Zd8rqDQYvDrIM7fGCyswkdLccuk0KDsRbZaw02mWsekuN2rRdQ9pPESdRm6DXNA": {
+          "riotIdGameName": "Mot\u00fdlek F\u00edla",
+          "championName": "Tryndamere",
+          "kills": 14,
+          "deaths": 6,
+          "assists": 6,
+          "win": true
+        },
+        "WROp9RoeS3GNflxSNqu1CHZ706STWshiGevLDvwHv79ulEePMYmqs04Q8d7HlWRUMrVBuBLmZXyJ2w": {
+          "riotIdGameName": "djolegovnole",
+          "championName": "Zac",
+          "kills": 3,
+          "deaths": 5,
+          "assists": 11,
+          "win": true
+        },
+        "BT5kkuwU4h_4PDg5fjkNGtRGVoo3_epGFpye_R5xUhCJgUJvnsj7HmgGU6URyotWMHEh7b6RWbDsog": {
+          "riotIdGameName": "MRcloset",
+          "championName": "Locke",
+          "kills": 8,
+          "deaths": 10,
+          "assists": 6,
+          "win": true
+        },
+        "VHBvSnG8nf71-tdsL9D4y4QAbOxtt4vc-dvpc_kWXgavnary6zDpw-JXqTIoVw3We_bp7nK3IRPXkA": {
+          "riotIdGameName": "\u0395\u039b\u03a0\u0395 \u0392\u0395\u0391",
+          "championName": "Samira",
+          "kills": 22,
+          "deaths": 6,
+          "assists": 5,
+          "win": true
+        },
+        "uWMERwwL4FtZjqOg8oTozl-ct3Bsgc6_g4Ww_l1MSJT0k_N4WAAV6cIKjgDkIWyPF0wOWhQziXfH6g": {
+          "riotIdGameName": "Venturiol",
+          "championName": "Rell",
+          "kills": 3,
+          "deaths": 4,
+          "assists": 25,
+          "win": true
+        },
+        "bx4mthiPkJP9QtV8fDY2zX1rr3zBztSJoX-FfJmCzPyuV8pGJLvM6pf1aydpSdqEPAPGGNHx3lXQYQ": {
+          "riotIdGameName": "Generalissimo",
+          "championName": "Urgot",
+          "kills": 9,
+          "deaths": 9,
+          "assists": 3,
+          "win": false
+        },
+        "pthJC5aqckgKXNT8YlqoHE0NCQL9naUWNAdTqtYtwKB0DvnW-IX9HakMx_0D-Ji_1ihyNBEGD9v6jA": {
+          "riotIdGameName": "Neo Joggernaut",
+          "championName": "Naafiri",
+          "kills": 5,
+          "deaths": 8,
+          "assists": 9,
+          "win": false
+        },
+        "fuCPpf5-JsZFKo8_Bweqh1gQEF8MQfu1i5hMml1dtxK9Bll1xs4QeTl1vJtQ6mBz_gWcklFKjJJ4kw": {
+          "riotIdGameName": "Brz\u0119czykulewicz",
+          "championName": "Kassadin",
+          "kills": 11,
+          "deaths": 11,
+          "assists": 7,
+          "win": false
+        },
+        "-ycQ5bD9AuWbz8F2oDx88diIMCjLxYQYGXxTbMXPZbUXd5RoRDiKC3ELNe1PwJyNWPReTduP3h0_hA": {
+          "riotIdGameName": "SiNe02",
+          "championName": "Twitch",
+          "kills": 3,
+          "deaths": 14,
+          "assists": 10,
+          "win": false
+        },
+        "UdBhJlGeJL4sSJsV6zQEJsjgzWUWoUWX5BjKxte4p-OjO020tTAmXQrsatgGxwz5PFIm9NPCP-vBOQ": {
+          "riotIdGameName": "niez\u0142ystrzelec",
+          "championName": "Pyke",
+          "kills": 3,
+          "deaths": 8,
+          "assists": 5,
+          "win": false
+        }
+      }
+    },
+    "EUN1_3971288200": {
+      "gameCreation": 1782682192822,
+      "participants": {
+        "MgicA47qj-KuxVEVsvdMu6YLXGDXhb_YXZ1rvY2DCglYLtHZqm3gls5-7YTdIQnLdn1RdL-3j5YWzQ": {
+          "riotIdGameName": "Sett on me",
+          "championName": "Sett",
+          "kills": 6,
+          "deaths": 9,
+          "assists": 8,
+          "win": true
+        },
+        "tkmJdNidGqOpDV_HilronpV8gnWRjQJ5BJ-yLGYxirLUG6u-qX01Te-gG8wS9F_WC4P7HL8B61Yy1Q": {
+          "riotIdGameName": "D2vid",
+          "championName": "LeeSin",
+          "kills": 12,
+          "deaths": 6,
+          "assists": 11,
+          "win": true
+        },
+        "MfDBQZ1zmlbI3W_vtRYVEPIkY-OhXQEK8wmZWtOFAqtBL4EauXcUJZlnJX3PYtjW2goJS2ys-fWFNA": {
+          "riotIdGameName": "lil peep",
+          "championName": "Locke",
+          "kills": 14,
+          "deaths": 11,
+          "assists": 8,
+          "win": true
+        },
+        "sfWZ5HJKiKAGCxrg3o6EKyKQsErCSZVEWX4H__95dwtrJ2uCEh12hVZ3NTsmrh9PzZrFefor6KD2vw": {
+          "riotIdGameName": "PixxleEUNE",
+          "championName": "Jhin",
+          "kills": 11,
+          "deaths": 3,
+          "assists": 15,
+          "win": true
+        },
+        "GrBYCOYQRf7MTVtzwjByaQffcgFt7BkMj9vHu7jl3rMU2fcDMydLle-JZyPfyPWA24z41bpz7ipUQw": {
+          "riotIdGameName": "Birus Unistitelj",
+          "championName": "Velkoz",
+          "kills": 11,
+          "deaths": 5,
+          "assists": 14,
+          "win": true
+        },
+        "gkwztsOKyIjH3XmIjJoZMngO974bO5Irsj4jumGpLjNFrTWj82ngIl2ymlcQWVO9H9KOyhViuqLRDw": {
+          "riotIdGameName": "izraelskipet2115",
+          "championName": "Illaoi",
+          "kills": 4,
+          "deaths": 12,
+          "assists": 4,
+          "win": false
+        },
+        "NXR7CqjeQlxqfNym3xrXy5dq2xnAi_sgn9ytfVJ2ngXPryzEStt_85QEDhAbBeVZmQLZFkFFkcrvbQ": {
+          "riotIdGameName": "Take My EXhauSt",
+          "championName": "MasterYi",
+          "kills": 18,
+          "deaths": 7,
+          "assists": 7,
+          "win": false
+        },
+        "G6WdeVYd160NLAP9gHoNa-CgojAsp3lCj8MnM1Pu7aRXzLTzreeqht_8GGgoW5CiqnJ74Z3Ry5RZAg": {
+          "riotIdGameName": "AnerCia",
+          "championName": "Vex",
+          "kills": 8,
+          "deaths": 12,
+          "assists": 11,
+          "win": false
+        },
+        "s8Fcc34C-ivOwuNeFkXAUG-TuR2cmXhMgrzyCCJtEdFmQ0rjmsAcA0KG7iKRnNMkwChpg_oLGQ1xRQ": {
+          "riotIdGameName": "SKT T1 AD Carry",
+          "championName": "Twitch",
+          "kills": 1,
+          "deaths": 13,
+          "assists": 3,
+          "win": false
+        },
+        "UdBhJlGeJL4sSJsV6zQEJsjgzWUWoUWX5BjKxte4p-OjO020tTAmXQrsatgGxwz5PFIm9NPCP-vBOQ": {
+          "riotIdGameName": "niez\u0142ystrzelec",
+          "championName": "Aatrox",
+          "kills": 3,
+          "deaths": 10,
+          "assists": 11,
+          "win": false
+        }
+      }
+    },
+    "EUN1_3971274260": {
+      "gameCreation": 1782680730978,
+      "participants": {
+        "MZ_Ad1SC8ddK-GQQ8MGdzceORf1s-Z-t93WO-UUiynIigeC7EAtY_JrU9VdsGqQyX76LA4bbU8mNUg": {
+          "riotIdGameName": "lil stey",
+          "championName": "Sett",
+          "kills": 11,
+          "deaths": 5,
+          "assists": 2,
+          "win": true
+        },
+        "8mSFxwEBrAvqC1grm3efWBwyiJbFAj_N1CP1stWHDmy4-Q_PJX7bqF2UVyAsmru34le5pyAiU18XSQ": {
+          "riotIdGameName": "Erigralionaiya",
+          "championName": "Locke",
+          "kills": 8,
+          "deaths": 0,
+          "assists": 9,
+          "win": true
+        },
+        "VYYk-xyAklurHyfo9Qxws0m4cmlh8-b9g30vQl-r5fs2kKgkDn71DuyVI3X__MsZXJS4eEBIAjN3Cw": {
+          "riotIdGameName": "adamadamadam",
+          "championName": "Katarina",
+          "kills": 14,
+          "deaths": 2,
+          "assists": 0,
+          "win": true
+        },
+        "ptM0VQ1m9Zyy74wXIMYaF_FWzp2No2hU583WKljMQiS4jOHoTRc9po0aQcBpCkwwfQVdrT452ElnWg": {
+          "riotIdGameName": "L9 KemalMalovcic",
+          "championName": "Zeri",
+          "kills": 2,
+          "deaths": 3,
+          "assists": 6,
+          "win": true
+        },
+        "UdBhJlGeJL4sSJsV6zQEJsjgzWUWoUWX5BjKxte4p-OjO020tTAmXQrsatgGxwz5PFIm9NPCP-vBOQ": {
+          "riotIdGameName": "niez\u0142ystrzelec",
+          "championName": "Zaahen",
+          "kills": 5,
+          "deaths": 1,
+          "assists": 7,
+          "win": true
+        },
+        "LPgvtpJXjktovZQrIp3p01wUcYJknqYYqOA_VkkVjoSoHGTFhCG_rtTROajU_CWmTMWHnSyDctGt8g": {
+          "riotIdGameName": "Kapu",
+          "championName": "Irelia",
+          "kills": 1,
+          "deaths": 13,
+          "assists": 3,
+          "win": false
+        },
+        "Vu0jRkcr25RGXeMi_cbypps1y8V3mk1wPiu7mgPkUGonUNfkmwjVHbbM-RVuWS_EFBMuD166L5hXqg": {
+          "riotIdGameName": "kaza21",
+          "championName": "MonkeyKing",
+          "kills": 5,
+          "deaths": 10,
+          "assists": 0,
+          "win": false
+        },
+        "5_WrEIFTIEkCCZreUcz6dq9e3gPcdzUXrIU0xCjKmcZu0jLmS4Hk_SjQEkQQiRKeIAac1hIAc3184g": {
+          "riotIdGameName": "Dzedaj kale",
+          "championName": "Akali",
+          "kills": 1,
+          "deaths": 8,
+          "assists": 1,
+          "win": false
+        },
+        "ckioQUWM-3YbhzTh7PKuj-cqZJaF9PdyE-LG8BaIGyTbu2cNspQinoMFkW7J2ORLlIxIu46U5wex4Q": {
+          "riotIdGameName": "JabbaSSS",
+          "championName": "Tristana",
+          "kills": 0,
+          "deaths": 2,
+          "assists": 3,
+          "win": false
+        },
+        "0R7J-Jfmv-lsL5HtG8-gr0CtuXKRin-bZmCyvRpwfJHt0SI06hv2D-PF77W9ozMy28TCK7qy-QfCeg": {
+          "riotIdGameName": "Didnt Know",
+          "championName": "Velkoz",
+          "kills": 4,
+          "deaths": 7,
+          "assists": 1,
+          "win": false
+        }
+      }
+    },
+    "EUN1_3971250285": {
+      "gameCreation": 1782678391621,
+      "participants": {
+        "1tLFIdVnq5aSyG_GwEm8lPaV0xCMwfdzD9oTvOKNPi0RkcLv5d1sT5f3WXGQa_DwKKGdbLiv-uM1Xg": {
+          "riotIdGameName": "EL\u0391 \u03a0OUTANE\u03a3",
+          "championName": "Tryndamere",
+          "kills": 3,
+          "deaths": 15,
+          "assists": 4,
+          "win": false
+        },
+        "A5mlcu8MV9yqBGZ-HP92WvrWFgE17pA9acxB7zURTmLkudZ-MinlgVTKy__HPGNHWxzwlo6Oxw8ZaA": {
+          "riotIdGameName": "IJG",
+          "championName": "Nocturne",
+          "kills": 11,
+          "deaths": 10,
+          "assists": 7,
+          "win": false
+        },
+        "gZRltAV2ti-P91INWcVAxLWXJlxhLbxe8nBM7pJQNrhokymN3unbHXlfxo0MYACbUR_6A4rHz3fy_w": {
+          "riotIdGameName": "AzraeI94",
+          "championName": "Malzahar",
+          "kills": 6,
+          "deaths": 4,
+          "assists": 5,
+          "win": false
+        },
+        "pysDRIecDDXzB89FheMEz2sZMs9Q6krivUHo0h84EhBvQUq38vw2KmKQ2ODqbij7ZCezHJYi-GXYFA": {
+          "riotIdGameName": "kolka HAPPy",
+          "championName": "KogMaw",
+          "kills": 11,
+          "deaths": 11,
+          "assists": 13,
+          "win": false
+        },
+        "UdBhJlGeJL4sSJsV6zQEJsjgzWUWoUWX5BjKxte4p-OjO020tTAmXQrsatgGxwz5PFIm9NPCP-vBOQ": {
+          "riotIdGameName": "niez\u0142ystrzelec",
+          "championName": "Galio",
+          "kills": 3,
+          "deaths": 8,
+          "assists": 21,
+          "win": false
+        },
+        "EL2gjow_TcoolGQkzmHd4koGFy__2s4ljXPs3OizthX2p9WuAC1igXaQWbYeHLq_KS3YKJCk0QbBow": {
+          "riotIdGameName": "Prawie Trze\u017awy ",
+          "championName": "Jax",
+          "kills": 14,
+          "deaths": 9,
+          "assists": 7,
+          "win": true
+        },
+        "nmPY-roQOlbFs-pZuNRcn8R4a2_oIRL5jhBSuBptTbAmVICY3jFrJSPg7TK4g_nU4d88tu82Z5IxIA": {
+          "riotIdGameName": "ko\u0142odzixx",
+          "championName": "JarvanIV",
+          "kills": 8,
+          "deaths": 5,
+          "assists": 18,
+          "win": true
+        },
+        "PSEr7dOXXCmMGRRvHQQqAAmJNiFveo3U0Tgj9fj_T8tTL5m9S5iQSol4Z_LpAtkrK5m025Meu8iIMQ": {
+          "riotIdGameName": "Edmon Sokolov",
+          "championName": "Vladimir",
+          "kills": 10,
+          "deaths": 5,
+          "assists": 11,
+          "win": true
+        },
+        "cOjHFvzJwi4iIr3D_nBY8HZ5IMD1-9MYU-yI27o8UBBwK0p4XVoQ6cXTx96y_K5sharJLOk9ig_YXQ": {
+          "riotIdGameName": "SW4GLord",
+          "championName": "Kaisa",
+          "kills": 14,
+          "deaths": 6,
+          "assists": 8,
+          "win": true
+        },
+        "oTT51IH-XlJabTTsXvWrmNkBpQtVkdIknxjVHrrJPTxU9AEGZkpXYNVgF6yPAcDs76rqpQ7NCGVaKQ": {
+          "riotIdGameName": "nqkoibg",
+          "championName": "Braum",
+          "kills": 1,
+          "deaths": 9,
+          "assists": 23,
+          "win": true
+        }
+      }
+    },
+    "EUN1_3971230760": {
+      "gameCreation": 1782676909634,
+      "participants": {
+        "D8Cz6tl1C7zZjUNJQfCGwza3-fZjY7eSYjRSysKsX-0SaE7cPxjRMsQ4stAn0UmJz0KTmrJxnva53w": {
+          "riotIdGameName": "\u041d1\u0413\u0410\u0427\u0423",
+          "championName": "Urgot",
+          "kills": 2,
+          "deaths": 6,
+          "assists": 1,
+          "win": false
+        },
+        "DFljHFvPtj3nK43jCqLR20AQj2HgBQSFd4iAAWGnEic64uAt2cxgBqkaS83ll7TgZLaVKf2joL9IOg": {
+          "riotIdGameName": "CVV3L",
+          "championName": "Hecarim",
+          "kills": 2,
+          "deaths": 5,
+          "assists": 4,
+          "win": false
+        },
+        "8hWhQ055yRYPDb__ic-FhawsjNZfxhNv8jlOO5fQezVHwuSH7BhMyi5vfO1LhYQ9D-_LaTs9BQoL2A": {
+          "riotIdGameName": "Woreczek100",
+          "championName": "Ambessa",
+          "kills": 3,
+          "deaths": 6,
+          "assists": 1,
+          "win": false
+        },
+        "lweabjBpAtT-HkYLOF2kkO2mD9Ky6AcYLosAxpRgr7SmEoD6WKpnYRnJrzoEiGCZrl4jhAsieMtqnQ": {
+          "riotIdGameName": "Jehzy",
+          "championName": "Caitlyn",
+          "kills": 2,
+          "deaths": 1,
+          "assists": 2,
+          "win": false
+        },
+        "UdBhJlGeJL4sSJsV6zQEJsjgzWUWoUWX5BjKxte4p-OjO020tTAmXQrsatgGxwz5PFIm9NPCP-vBOQ": {
+          "riotIdGameName": "niez\u0142ystrzelec",
+          "championName": "Pantheon",
+          "kills": 3,
+          "deaths": 3,
+          "assists": 2,
+          "win": false
+        },
+        "9JQrdR9j6iMVbxMS6echFnf1IJ2zmrYswaLPhMvI4a4wFHqDruo7yrnovblfK1vjdY72cmOI7o7wbg": {
+          "riotIdGameName": "MrPechys",
+          "championName": "Kayle",
+          "kills": 4,
+          "deaths": 2,
+          "assists": 3,
+          "win": true
+        },
+        "y9WTrguVAzzmXviMB_C9IWqfLVVJ8L8BuBsGEqQnatG_KjCSU1zAk-3Gl7bk_I-lijcC9JpxFZFeew": {
+          "riotIdGameName": "LoKi874",
+          "championName": "Qiyana",
+          "kills": 8,
+          "deaths": 2,
+          "assists": 7,
+          "win": true
+        },
+        "5txxp-8KX_MWrQtFTawXyHhhXVxnAR6ab9abv86METJZD7sVqRKQgovFN-RbmwjLcx0hSA2gTIPGBQ": {
+          "riotIdGameName": "LUKI\u0106",
+          "championName": "Naafiri",
+          "kills": 7,
+          "deaths": 3,
+          "assists": 6,
+          "win": true
+        },
+        "W5OgUoGFty-P4wfFeUVPhnB9M1E7xIUZ-rKhaaooOM9tynYYgNH20AzFfrYMaOFJLtFN6zKIYon-kw": {
+          "riotIdGameName": "HE IS ON CRACK",
+          "championName": "Sivir",
+          "kills": 1,
+          "deaths": 3,
+          "assists": 4,
+          "win": true
+        },
+        "VpNOwZ_pLO3gVgDAptLPNSHiv3SgY4ezAv7-CGrQeE4scpV_MamtAWB-aO4Yg8sURPt9DUYf3E7hkQ": {
+          "riotIdGameName": "Kreiss",
+          "championName": "Alistar",
+          "kills": 0,
+          "deaths": 2,
+          "assists": 7,
+          "win": true
+        }
+      }
     }
   }
 }
