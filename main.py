@@ -206,6 +206,8 @@ if Load_but:
         """,
         unsafe_allow_html=True
     )
+        
+        
 
 
     url = f"https://europe.api.riotgames.com/lol/match/v5/matches/by-puuid/{puuid}/ids?queue=420"
@@ -357,8 +359,6 @@ if Load_but:
     
     
     most_games_played_with = MostPlayedWith(st.session_state.last_games_players)
-
-    st.write(f"Best duo: {most_games_played_with}")
 
 
     # vypocita a vypise WR (barevne)
