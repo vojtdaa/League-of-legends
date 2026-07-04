@@ -1,0 +1,19 @@
+import streamlit as st
+
+from api_calls import ddragon_patch, champion_data
+
+def AllPlayers(players, a):
+    name = players[a]['riotIdGameName']
+    champ = players[a]['championName']
+    kills = players[a]['kills']
+    deaths = players[a]['deaths']
+    assists = players[a]['assists']
+
+    champ_key = next((v["id"] for v in champion_data.values() if v["id"].lower() == champ.lower()), champ)
+
+    url_ikonky = f"https://ddragon.leagueoflegends.com/cdn/{ddragon_patch}/img/champion/{champ_key}.png"
+    st.markdown(
+        f'<img src="{url_ikonky}" style="width:42px; height:42px; border-radius:4px;"> {name} - <b>{kills}/{deaths}/{assists}</b>',
+            unsafe_allow_html=True
+    )
+    return
