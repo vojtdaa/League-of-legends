@@ -114,7 +114,7 @@ if Load_but:
         st.error("Fill the Summener name and Tag!")
         st.stop()
 
-    st.session_state.last_games_players = {}
+    st.session_state.all_teammates = {}
     st.session_state.pocet_vyher = 0
     st.session_state.api_requests = 0
     st.session_state.nacteno_z_databaze = 0
@@ -167,7 +167,8 @@ if Load_but:
     if "pocet_vyher" not in st.session_state:
         st.session_state.pocet_vyher = 0
 
-    with st.container(border=True):
+    prouzky = []
+    with st.spinner("Loading profile..."):
         for i in range(pocet_her):
 
             # pokud jeste neni v databazi, tak ulozi
@@ -229,6 +230,7 @@ if Load_but:
 
                 # vypocet KDA
                 kda = round(CountKDA(kills, deaths, assists), 1)
+            #------------------------------------------------------------------------------------
 
             # vytvori barvu prouzku
             if win:
@@ -241,78 +243,68 @@ if Load_but:
             champ_key = next((v["id"] for v in champion_data.values() if v["id"].lower() == championName.lower()), championName)
             url_ikonky = f"https://ddragon.leagueoflegends.com/cdn/{ddragon_patch}/img/champion/{champ_key}.png"
             
-                         
-            #vytvori barevny prouzek v html
-            st.markdown(
-                f"""
-                <div style="
-                    background-color: {barva_prouzku}; 
-                    padding: 8px 12px; 
-                    border-radius: 6px; 
-                    margin-bottom: 15px;
-                    display: flex;
-                    align-items: center;
-                    gap: 15px;
-                ">
-                    <img src="{url_ikonky}" style="width: 60px; height: 60px; border-radius: 8px; border: 2px solid #888;">
-                    <h4 style="color: white; margin: 0; font-weight: bold;">
-                        {championName} — {text_vysledku} — {kills}/{deaths}/{assists} — KDA {kda}
-                    </h4>
-                </div>
-                """, 
-                unsafe_allow_html=True
-            )
+            prouzky.append({
+                "win": win,
+                "barva_prouzku": barva_prouzku,
+                "url_ikonky": url_ikonky,
+                "championName": championName,
+                "text_vysledku": text_vysledku,
+                "kills": kills,
+                "deaths": deaths,
+                "assists": assists,
+                "kda": kda,
+                "players": [{"puuid": puuid, **data} for puuid, data in databaze["matches"][matches[i]]["participants"].items()]
+                })
+            
+            def AllPlayers(players, a):
+                name = players[a]['riotIdGameName']
+                champ = players[a]['championName']
+                kills = players[a]['kills']
+                deaths = players[a]['deaths']
+                assists = players[a]['assists']
 
-            players = list(databaze["matches"][matches[i]]["participants"].values())
+                champ_key = next((v["id"] for v in champion_data.values() if v["id"].lower() == champ.lower()), champ)
+
+                url_ikonky = f"https://ddragon.leagueoflegends.com/cdn/{ddragon_patch}/img/champion/{champ_key}.png"
+                st.markdown(
+                    f'<img src="{url_ikonky}" style="width:42px; height:42px; border-radius:4px;"> {name} - <b>{kills}/{deaths}/{assists}</b>',
+                        unsafe_allow_html=True
+                )
+                return
+            
+            if "all_teammates" not in st.session_state:
+                st.session_state.all_teammates = {}
+            
+            for player in prouzky[i]["players"]:
+                name = player["riotIdGameName"]
+                if name == GAME_NAME:
+                    continue
+                if player["win"] == win:
+                    st.session_state.all_teammates[name] = st.session_state.all_teammates.get(name, 0) + 1
+
+    most_games_played_with = max(st.session_state.all_teammates, key=st.session_state.all_teammates.get) if st.session_state.all_teammates else None        
                 
-            if "last_games_players" not in st.session_state:
-                st.session_state.last_games_players = {}
-
-            with st.expander("All players"):
-                col1, col2 = st.columns([1, 1])
-
-                def AllPlayers(a):
-                    name = players[a]['riotIdGameName']
-                    champ = players[a]['championName']
-                    kills = players[a]['kills']
-                    deaths = players[a]['deaths']
-                    assists = players[a]['assists']
-
-                    if name in st.session_state.last_games_players:
-                        st.session_state.last_games_players[name] += 1
-                    elif name != GAME_NAME:
-                        st.session_state.last_games_players[name] = 1
-
-                    champ_key = next((v["id"] for v in champion_data.values() if v["id"].lower() == champ.lower()), champ)
-       
-                    url_ikonky = f"https://ddragon.leagueoflegends.com/cdn/{ddragon_patch}/img/champion/{champ_key}.png"
-                    st.markdown(
-                        f'<img src="{url_ikonky}" style="width:42px; height:42px; border-radius:4px;"> {name} - <b>{kills}/{deaths}/{assists}</b>',
-                            unsafe_allow_html=True
-                    )
-                    return
-
-                with col1:
-                    for a in range(5):
-                        AllPlayers(a)
-
-                with col2:
-                    for a in range(5, 10):
-                        AllPlayers(a)
-
-    
-    
-    most_games_played_with = MostPlayedWith(st.session_state.last_games_players)
-
-    nalezen = False
-    for match_id, match in databaze["matches"].items():
-        if puuid in match["participants"]:
-            for hrac_puuid, hrac in match["participants"].items():
-                if hrac["riotIdGameName"] == "KICK Rincek":
-                    nalezen = True
+    hrac_puuid = None
+    if most_games_played_with:
+        for zapas in prouzky:
+            for player in zapas["players"]:
+                if player["riotIdGameName"] == most_games_played_with:
+                    hrac_puuid = player["puuid"]
                     break
-        if nalezen:
-            break
+            if hrac_puuid:
+                break
+    
+    spolecne_hry = 0
+    spolecne_vyhry = 0
+
+    for zapas in prouzky:
+        for player in zapas["players"]:
+            if player["riotIdGameName"] == most_games_played_with and player["win"] == zapas["win"]:
+                spolecne_hry += 1
+                if zapas["win"]:
+                    spolecne_vyhry += 1
+
+    spolecny_winrate = round(spolecne_vyhry / spolecne_hry * 100, 1) if spolecne_hry > 0 else 0
 
     status, summoner = GetSummonerByPuuid(hrac_puuid, server)
     profileIconId = summoner["profileIconId"]
@@ -322,7 +314,6 @@ if Load_but:
     #----------------------------------------------------------------------------------------------------------
     #----------------------------------------------------------------------------------------------------------    
     #----------------------------------------------------------------------------------------------------------
-
     col1_rank, col2_most_played = st.columns([1, 1])
 
     with col1_rank:
@@ -380,7 +371,6 @@ if Load_but:
                 """,
                 unsafe_allow_html=True
             )
-
     with col2_most_played:
         st.markdown(
             f"""
@@ -396,7 +386,8 @@ if Load_but:
                 ">
                     <div>
                         <p style="color: #aaa; margin: 0; font-size: 14px;">Most played with</p>
-                        <h4 style="color: white; margin: 0;">{most_games_played_with}</h3>
+                        <h4 style="color: white; margin: 0;">{most_games_played_with}</h4>
+                        <p style="color: #aaa; margin: 0; font-size: 14px;">{st.session_state.all_teammates[most_games_played_with]} games</p>
                     </div>
                     <img src="{most_played_profile_icon}" style="width: 40px; height: 40px;">
                 </div>
@@ -404,13 +395,46 @@ if Load_but:
             """,
             unsafe_allow_html=True
         )
+
+    with st.container(border=True):
+        for zapas in prouzky:
+            st.markdown(
+                f"""
+                <div style="
+                    background-color: {zapas['barva_prouzku']}; 
+                    padding: 8px 12px; 
+                    border-radius: 6px; 
+                    margin-bottom: 15px;
+                    display: flex;
+                    align-items: center;
+                    gap: 15px;
+                ">
+                    <img src="{zapas['url_ikonky']}" style="width: 60px; height: 60px; border-radius: 8px; border: 2px solid #888;">
+                    <h4 style="color: white; margin: 0; font-weight: bold;">
+                        {zapas['championName']} — {zapas['text_vysledku']} — {zapas['kills']}/{zapas['deaths']}/{zapas['assists']} — KDA {zapas['kda']}
+                    </h4>
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
+
+            with st.expander("All players"):
+                col1, col2 = st.columns([1, 1])
+                with col1:
+                    for a in range(5):
+                        AllPlayers(zapas["players"], a)
+                with col2:
+                    for a in range(5, 10):
+                        AllPlayers(zapas["players"], a)
+    
     # vypocita a vypise WR (barevne)
     dnesni_winrate = round(st.session_state.pocet_vyher/pocet_her*100, 1)
-    st.write(f"Most games played with: {most_games_played_with}")
-    st.write(f"Pocet vyher: {st.session_state.pocet_vyher}")
-    st.write(f"Winrate techto zapasu: :green[{dnesni_winrate}%]" if dnesni_winrate > 50 else f"Winrate techto zapasu: :red[{dnesni_winrate}%]")
-    st.write(f"API nacteno: {st.session_state.api_requests}")
-    st.write(f"Z databaze nacteno: {st.session_state.nacteno_z_databaze} zapasu")
+    with st.expander("Additional info"):
+        st.write(f"Most games played with: {most_games_played_with}")
+        st.write(f"Pocet vyher: {st.session_state.pocet_vyher}")
+        st.write(f"Winrate techto zapasu: :green[{dnesni_winrate}%]" if dnesni_winrate > 50 else f"Winrate techto zapasu: :red[{dnesni_winrate}%]")
+        st.write(f"API nacteno: {st.session_state.api_requests}")
+        st.write(f"Z databaze nacteno: {st.session_state.nacteno_z_databaze} zapasu")
    
 
 

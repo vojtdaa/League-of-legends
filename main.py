@@ -306,7 +306,7 @@ if Load_but:
             champ_key = next((v["id"] for v in champion_data.values() if v["id"].lower() == championName.lower()), championName)
             url_ikonky = f"https://ddragon.leagueoflegends.com/cdn/{ddragon_patch}/img/champion/{champ_key}.png"
             
-                         
+                        
             #vytvori barevny prouzek v html
             st.markdown(
                 f"""
@@ -349,7 +349,7 @@ if Load_but:
                         st.session_state.last_games_players[name] = 1
 
                     champ_key = next((v["id"] for v in champion_data.values() if v["id"].lower() == champ.lower()), champ)
-       
+    
                     url_ikonky = f"https://ddragon.leagueoflegends.com/cdn/{ddragon_patch}/img/champion/{champ_key}.png"
                     st.markdown(
                         f'<img src="{url_ikonky}" style="width:42px; height:42px; border-radius:4px;"> {name} - <b>{kills}/{deaths}/{assists}</b>',
