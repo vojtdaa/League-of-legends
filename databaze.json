@@ -9774,6 +9774,18 @@
           "win": true
         }
       }
+    },
+    "EUN1_3973406306": {
+      "gameCreation": 1783118891510,
+      "participants": {
+        "XAMUaJU0cTFWeviSsOdLLt-ruXHP6m9xt-ke4FqyKHoHMs80oAM0Fj55CO6Ot-_O8-NN0TbyjSe0hA": {
+          "championName": "Akali",
+          "kills": 10,
+          "deaths": 9,
+          "assists": 4,
+          "win": true
+        }
+      }
     }
   }
 }
