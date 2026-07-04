@@ -99,9 +99,14 @@ def get_champion_list():
 def MostPlayedWith(players):
     return max(players, key=players.get)
 
+if "most_games_played_with" not in st.session_state:
+    st.session_state.most_games_played_with = ""
+
 ddragon_patch = get_latest_patch()
 champion_data = get_champion_list()
 champ_id_map = {v["key"]: v["id"] for v in champion_data.values()} 
+
+
 
 #------------------------------------------------------
 #------------------------------------------------------
@@ -152,64 +157,68 @@ if Load_but:
         ranked_winrate = None
         
     tier = tier.lower()
-    if tier == "unranked":
-        st.markdown(
-        f"""
-        <div style="display: flex;">
-            <div style="
-                background-color: #1a1a2e;
-                padding: 10px 10px;
-                border-radius: 10px;
-                display: flex;
-                align-items: center;
-                gap: 10px;
-                margin-bottom: 20px;
-            ">
-                <div>
-                    <p style="color: #aaa; margin: 0; font-size: 14px;">{GAME_NAME}#{TAG_LINE}</p>
-                    <h3 style="color: white; margin: 0;">{tier.capitalize()} {rank}</h3>
-                    <p style="color: #aaa; margin: 0;">{leaguePoints} LP</p>
-                </div>
-                <img src="{profile_pic_url}" style="width: 40px; height: 40px;">
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
-    else:
-        url_ikonky = f"https://static.bigbrain.gg/assets/lol/ranks/s13/{tier}.png"
 
-        st.markdown(
-        f"""
-        <div style="display: flex;">
-            <div style="
-                background-color: #1a1a2e;
-                padding: 10px 10px;
-                border-radius: 10px;
-                display: flex;
-                align-items: center;
-                gap: 10px;
-                margin-bottom: 20px;
-            ">
-                <img src="{url_ikonky}" style="width: 90px; height: 90px;">
-                <div>
-                    <p style="color: #aaa; margin: 0; font-size: 14px;">{GAME_NAME}#{TAG_LINE}</p>
-                    <h3 style="color: white; margin: 0;">{tier.capitalize()} {rank}</h3>
-                    <p style="color: #aaa; margin: 0;">{leaguePoints} LP</p>
+    col1_rank, col2_most_played = st.columns([1, 1])
+
+    with col1_rank:
+        if tier == "unranked":
+            st.markdown(
+                f"""
+                <div style="display: flex;">
+                    <div style="
+                        background-color: #1a1a2e;
+                        padding: 10px 10px;
+                        border-radius: 10px;
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                        margin-bottom: 20px;
+                    ">
+                        <div>
+                            <p style="color: #aaa; margin: 0; font-size: 14px;">{GAME_NAME}#{TAG_LINE}</p>
+                            <h3 style="color: white; margin: 0;">{tier.capitalize()} {rank}</h3>
+                            <p style="color: #aaa; margin: 0;">{leaguePoints} LP</p>
+                        </div>
+                        <img src="{profile_pic_url}" style="width: 40px; height: 40px;">
+                    </div>
                 </div>
-                <div>
-                    <img src="{profile_pic_url}" style="width: 40px; height: 40px;">
-                    <p style="color: #aaa; margin: 0;">{round(ranked_winrate, 2)}%</p>
+                """,
+                unsafe_allow_html=True
+            )
+        else:
+            url_ikonky = f"https://static.bigbrain.gg/assets/lol/ranks/s13/{tier}.png"
+
+            st.markdown(
+                f"""
+                <div style="display: flex;">
+                    <div style="
+                        background-color: #1a1a2e;
+                        padding: 10px 10px;
+                        border-radius: 10px;
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                        margin-bottom: 20px;
+                    ">
+                        <img src="{url_ikonky}" style="width: 90px; height: 90px;">
+                        <div>
+                            <p style="color: #aaa; margin: 0; font-size: 14px;">{GAME_NAME}#{TAG_LINE}</p>
+                            <h3 style="color: white; margin: 0;">{tier.capitalize()} {rank}</h3>
+                            <p style="color: #aaa; margin: 0;">{leaguePoints} LP</p>
+                        </div>
+                        <div>
+                            <img src="{profile_pic_url}" style="width: 40px; height: 40px;">
+                            <p style="color: #aaa; margin: 0;">{round(ranked_winrate, 2)}%</p>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
+                """,
+                unsafe_allow_html=True
+            )
+
+    with col2_most_played:
+        most_played_placeholder = st.empty()
         
-        
-
-
     url = f"https://europe.api.riotgames.com/lol/match/v5/matches/by-puuid/{puuid}/ids?queue=420"
 
     matches = Api_Get(url)
@@ -358,11 +367,50 @@ if Load_but:
 
     
     
-    most_games_played_with = MostPlayedWith(st.session_state.last_games_players)
+    st.session_state.most_games_played_with = MostPlayedWith(st.session_state.last_games_players)
+
+    nalezen = False
+    for match_id, match in databaze["matches"].items():
+        if puuid in match["participants"]:
+            for hrac_puuid, hrac in match["participants"].items():
+                if hrac["riotIdGameName"] == "KICK Rincek":
+                    nalezen = True
+                    break
+        if nalezen:
+            break
+
+    status, summoner = GetSummonerByPuuid(hrac_puuid, server)
+    profileIconId = summoner["profileIconId"]
+
+    most_played_profile_icon = f"https://ddragon.leagueoflegends.com/cdn/{ddragon_patch}/img/profileicon/{profileIconId}.png"
+
+    most_played_placeholder.markdown(
+        f"""
+        <div style="display: flex;">
+            <div style="
+                background-color: #1a1a2e;
+                padding: 10px 10px;
+                border-radius: 10px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 20px;
+            ">
+                <div>
+                    <p style="color: #aaa; margin: 0; font-size: 14px;">Most played with</p>
+                    <h4 style="color: white; margin: 0;">{st.session_state.most_games_played_with}</h3>
+                </div>
+                <img src="{most_played_profile_icon}" style="width: 40px; height: 40px;">
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
 
     # vypocita a vypise WR (barevne)
     dnesni_winrate = round(st.session_state.pocet_vyher/pocet_her*100, 1)
+    st.write(f"Most games played with: {st.session_state.most_games_played_with}")
     st.write(f"Pocet vyher: {st.session_state.pocet_vyher}")
     st.write(f"Winrate techto zapasu: :green[{dnesni_winrate}%]" if dnesni_winrate > 50 else f"Winrate techto zapasu: :red[{dnesni_winrate}%]")
     st.write(f"API nacteno: {st.session_state.api_requests}")
