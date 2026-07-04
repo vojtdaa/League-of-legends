@@ -2,6 +2,7 @@ import json
 import streamlit as st
 
 from api_calls import FindPlayer, Api_Get, GetSummonerByPuuid, ddragon_patch, champion_data
+from ui import show_rank, show_most_played, show_gameinfo
 
 st.title("ranked.gg")
 
@@ -111,6 +112,8 @@ if Load_but:
     st.session_state.api_requests += 1
 
     if not matches:
+        st.write(tier, rank, leaguePoints, ranked_winrate, profile_pic_url)
+        show_rank(GAME_NAME, TAG_LINE, tier, ranked_winrate, rank, leaguePoints, profile_pic_url)
         with st.container(border=True):
             st.markdown("**No games this season**")
         st.stop()
@@ -186,10 +189,10 @@ if Load_but:
             # vytvori barvu prouzku
             if win:
                 barva_prouzku = "#28a745"
-                text_vysledku = "Výhra"
+                text_vysledku = "Win"
             else:
                 barva_prouzku = "#dc3545"
-                text_vysledku = "Prohra"
+                text_vysledku = "Loss"
 
             champ_key = next((v["id"] for v in champion_data.values() if v["id"].lower() == championName.lower()), championName)
             url_ikonky = f"https://ddragon.leagueoflegends.com/cdn/{ddragon_patch}/img/champion/{champ_key}.png"
@@ -265,82 +268,14 @@ if Load_but:
     col1_rank, col2_most_played = st.columns([1, 1])
 
     with col1_rank:
-        rank_icon_html = f'<img src="https://static.bigbrain.gg/assets/lol/ranks/s13/{tier}.png" style="width: 90px; height: 90px;">' if tier != "unranked" else ""
-        winrate_html = f'<p style="color: #aaa; margin: 0;">{round(ranked_winrate, 2)}%</p>' if ranked_winrate else ""
+        show_rank(GAME_NAME, TAG_LINE, tier, ranked_winrate, rank, leaguePoints, profile_pic_url)
 
-        st.markdown(
-            f"""
-            <div style="display: flex;">
-                <div style="
-                    background-color: #1a1a2e;
-                    padding: 10px;
-                    border-radius: 10px;
-                    display: flex;
-                    align-items: center;
-                    gap: 10px;
-                    margin-bottom: 20px;
-                ">
-                    {rank_icon_html}
-                    <div>
-                        <p style="color: #aaa; margin: 0; font-size: 14px;">{GAME_NAME}#{TAG_LINE}</p>
-                        <h3 style="color: white; margin: 0;">{tier.capitalize()} {rank}</h3>
-                        <p style="color: #aaa; margin: 0;">{leaguePoints} LP</p>
-                    </div>
-                    <div>
-                        <img src="{profile_pic_url}" style="width: 40px; height: 40px;">
-                        {winrate_html}
-                    </div>
-                </div>
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
     with col2_most_played:
-        st.markdown(
-            f"""
-            <div style="display: flex;">
-                <div style="
-                    background-color: #1a1a2e;
-                    padding: 10px 10px;
-                    border-radius: 10px;
-                    display: flex;
-                    align-items: center;
-                    gap: 10px;
-                    margin-bottom: 20px;
-                ">
-                    <div>
-                        <p style="color: #aaa; margin: 0; font-size: 14px;">Most played with</p>
-                        <h4 style="color: white; margin: 0;">{most_games_played_with}</h4>
-                        <p style="color: #aaa; margin: 0; font-size: 14px;">{st.session_state.all_teammates[most_games_played_with]} games</p>
-                    </div>
-                    <img src="{most_played_profile_icon}" style="width: 40px; height: 40px;">
-                </div>
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
+        show_most_played(most_games_played_with, most_played_profile_icon)
 
     with st.container(border=True):
         for zapas in prouzky:
-            st.markdown(
-                f"""
-                <div style="
-                    background-color: {zapas['barva_prouzku']}; 
-                    padding: 8px 12px; 
-                    border-radius: 6px; 
-                    margin-bottom: 15px;
-                    display: flex;
-                    align-items: center;
-                    gap: 15px;
-                ">
-                    <img src="{zapas['url_ikonky']}" style="width: 60px; height: 60px; border-radius: 8px; border: 2px solid #888;">
-                    <h4 style="color: white; margin: 0; font-weight: bold;">
-                        {zapas['championName']} — {zapas['text_vysledku']} — {zapas['kills']}/{zapas['deaths']}/{zapas['assists']} — KDA {zapas['kda']}
-                    </h4>
-                </div>
-                """,
-                unsafe_allow_html=True
-            )
+            show_gameinfo(zapas)
 
             with st.expander("All players"):
                 col1, col2 = st.columns([1, 1])
@@ -355,10 +290,10 @@ if Load_but:
     dnesni_winrate = round(st.session_state.pocet_vyher/pocet_her*100, 1)
     with st.expander("Additional info"):
         st.write(f"Most games played with: {most_games_played_with}")
-        st.write(f"Pocet vyher: {st.session_state.pocet_vyher}")
-        st.write(f"Winrate techto zapasu: :green[{dnesni_winrate}%]" if dnesni_winrate > 50 else f"Winrate techto zapasu: :red[{dnesni_winrate}%]")
-        st.write(f"API nacteno: {st.session_state.api_requests}")
-        st.write(f"Z databaze nacteno: {st.session_state.nacteno_z_databaze} zapasu")
+        st.write(f"Win count: {st.session_state.pocet_vyher}")
+        st.write(f"Winrate of this session: :green[{dnesni_winrate}%]" if dnesni_winrate > 50 else f"Winrate techto zapasu: :red[{dnesni_winrate}%]")
+        st.write(f"API loaded: {st.session_state.api_requests}")
+        st.write(f"Loaded from database: {st.session_state.nacteno_z_databaze} zapasu")
    
 
 
