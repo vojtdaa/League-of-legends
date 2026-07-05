@@ -28,6 +28,18 @@ region = st.selectbox("Server", ["EUNE", "EUW", "NA", "KR", "BR"], index=["EUNE"
 
 Load_but = st.button("Load")
 
+if "nick" in params:
+    st.markdown("""
+        <script>
+            window.onload = function() {
+                const buttons = window.parent.document.querySelectorAll('button');
+                buttons.forEach(btn => {
+                    if (btn.innerText === 'Load') btn.click();
+                });
+            }
+        </script>
+    """, unsafe_allow_html=True)
+
 
 if  NICK.count("#") != 1:
     st.error("Zadej nick#tag")
