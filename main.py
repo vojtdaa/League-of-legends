@@ -3,17 +3,31 @@ import streamlit as st
 
 from api_calls import FindPlayer, Api_Get, GetSummonerByPuuid, ddragon_patch, champion_data
 from ui import show_rank, show_most_played, show_gameinfo
+from logic import AllPlayers, CountKDA
 
 st.title("ranked.gg")
 
 with open("databaze.json", "r") as f:
     databaze = json.load(f)
 
-NICK = (st.text_input("Summoner name and tag:", value="LilYasuoVert#eune", autocomplete="off"))
+params = st.query_params
+params = st.query_params  
 
-region = st.selectbox("Server", ["EUNE", "EUW", "NA", "KR", "BR"])
+default_nick = params.get("nick", "LilYasuoVert#eune")
+
+if "puuid" in params:
+    # zavolej API pro puuid a získej gameName#tagLine
+    data = Api_Get(f"https://europe.api.riotgames.com/riot/account/v1/accounts/by-puuid/{params['puuid']}")
+    default_nick = f"{data['gameName']}#{data['tagLine']}"
+
+
+default_region = params.get("region", "EUNE")
+
+NICK = st.text_input("Summoner name and tag:", value=default_nick, autocomplete="off")
+region = st.selectbox("Server", ["EUNE", "EUW", "NA", "KR", "BR"], index=["EUNE", "EUW", "NA", "KR", "BR"].index(default_region))
 
 Load_but = st.button("Load")
+
 
 if  NICK.count("#") != 1:
     st.error("Zadej nick#tag")
@@ -43,19 +57,7 @@ pocet_her = 10
 if "api_requests" not in st.session_state:
     st.session_state.api_requests = 0
 
-def CountKDA(kills, deaths, assists):
-    if deaths == 0:
-        return kills + assists
-    else:
-        return (kills + assists)/deaths
-
-@st.cache_data                 
-def MostPlayedWith(players):
-    return max(players, key=players.get)
-
 champ_id_map = {v["key"]: v["id"] for v in champion_data.values()} 
-
-
 
 #------------------------------------------------------
 #------------------------------------------------------
@@ -271,7 +273,7 @@ if Load_but:
         show_rank(GAME_NAME, TAG_LINE, tier, ranked_winrate, rank, leaguePoints, profile_pic_url)
 
     with col2_most_played:
-        show_most_played(most_games_played_with, most_played_profile_icon)
+        show_most_played(most_games_played_with, most_played_profile_icon, region, hrac_puuid)
 
     with st.container(border=True):
         for zapas in prouzky:

@@ -15,7 +15,7 @@ def show_rank(GAME_NAME, TAG_LINE, tier, ranked_winrate, rank, leaguePoints, pro
     )
     return
 
-def show_most_played(most_games_played_with, most_played_profile_icon):
+def show_most_played(most_games_played_with, most_played_profile_icon, region, hrac_puuid):
     st.markdown(
         f"""
         <div style="display: flex;">
@@ -30,7 +30,7 @@ def show_most_played(most_games_played_with, most_played_profile_icon):
             ">
                 <div>
                     <p style="color: #aaa; margin: 0; font-size: 14px;">Most played with</p>
-                    <h4 style="color: white; margin: 0;">{most_games_played_with}</h4>
+                    <a href="?puuid={hrac_puuid}&region={region}">
                     <p style="color: #aaa; margin: 0; font-size: 14px;">{st.session_state.all_teammates[most_games_played_with]} games</p>
                 </div>
                 <img src="{most_played_profile_icon}" style="width: 40px; height: 40px;">

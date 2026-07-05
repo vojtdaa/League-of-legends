@@ -17,3 +17,9 @@ def AllPlayers(players, a):
             unsafe_allow_html=True
     )
     return
+
+def CountKDA(kills, deaths, assists):
+    if deaths == 0:
+        return kills + assists
+    else:
+        return (kills + assists)/deaths
