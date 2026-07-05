@@ -16,9 +16,12 @@ params = st.query_params
 default_nick = params.get("nick", "LilYasuoVert#eune")
 
 if "puuid" in params:
-    # zavolej API pro puuid a získej gameName#tagLine
     data = Api_Get(f"https://europe.api.riotgames.com/riot/account/v1/accounts/by-puuid/{params['puuid']}")
     default_nick = f"{data['gameName']}#{data['tagLine']}"
+    auto_load = True
+else:
+    default_nick = "LilYasuoVert#eune"
+    auto_load = False
 
 
 default_region = params.get("region", "EUNE")
@@ -61,7 +64,7 @@ champ_id_map = {v["key"]: v["id"] for v in champion_data.values()}
 #------------------------------------------------------
 #------------------------------------------------------
 
-if Load_but:
+if Load_but or auto_load:
     # pokud neni vyplnene jmeno nebo tag tak vyhodi error
     if not GAME_NAME or not TAG_LINE:
         st.error("Fill the Summener name and Tag!")
@@ -282,10 +285,10 @@ if Load_but:
                 col1, col2 = st.columns([1, 1])
                 with col1:
                     for a in range(5):
-                        AllPlayers(zapas["players"], a)
+                        AllPlayers(zapas["players"], a, region)
                 with col2:
                     for a in range(5, 10):
-                        AllPlayers(zapas["players"], a)
+                        AllPlayers(zapas["players"], a, region)
     
     # vypocita a vypise WR (barevne)
     dnesni_winrate = round(st.session_state.pocet_vyher/pocet_her*100, 1)

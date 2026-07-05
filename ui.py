@@ -30,7 +30,7 @@ def show_most_played(most_games_played_with, most_played_profile_icon, region, h
             ">
                 <div>
                     <p style="color: #aaa; margin: 0; font-size: 14px;">Most played with</p>
-                    <a href="?nick={most_games_played_with}&region={region}" style="color: white; text-decoration: none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">
+                    <a href="?puuid={hrac_puuid}&region={region}" style="color: white; text-decoration: none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">
                         <h4 style="margin: 0;">{most_games_played_with}</h4>
                     </a>
                     <p style="color: #aaa; margin: 0; font-size: 14px;">{st.session_state.all_teammates[most_games_played_with]} games</p>
