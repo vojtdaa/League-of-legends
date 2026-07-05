@@ -112,7 +112,7 @@ if Load_but:
     st.session_state.api_requests += 1
 
     if not matches:
-        st.write(tier, rank, leaguePoints, ranked_winrate, profile_pic_url)
+        # Smazáno st.write(...) které způsobovalo zmatení Streamlitu
         show_rank(GAME_NAME, TAG_LINE, tier, ranked_winrate, rank, leaguePoints, profile_pic_url)
         with st.container(border=True):
             st.markdown("**No games this season**")
