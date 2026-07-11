@@ -65,68 +65,69 @@ champ_id_map = {v["key"]: v["id"] for v in champion_data.values()}
 #------------------------------------------------------
 
 if Load_but or auto_load:
-    # pokud neni vyplnene jmeno nebo tag tak vyhodi error
-    if not GAME_NAME or not TAG_LINE:
-        st.error("Fill the Summener name and Tag!")
-        st.stop()
-
-    st.session_state.all_teammates = {}
-    st.session_state.pocet_vyher = 0
-    st.session_state.api_requests = 0
-    st.session_state.nacteno_z_databaze = 0
-
-    puuid = FindPlayer(GAME_NAME, TAG_LINE)
-    st.session_state.api_requests += 1
-    if not puuid:
-        st.error("Player not found")
-        st.stop()
-    
-    status, summoner = GetSummonerByPuuid(puuid, server)
-    if status == 404:
-        st.error("Wrong region")
-        st.stop()
-
-    profileIconId = summoner["profileIconId"]
-    profile_pic_url = f"https://ddragon.leagueoflegends.com/cdn/{ddragon_patch}/img/profileicon/{profileIconId}.png"
-
-    url = f"https://{server}.api.riotgames.com/lol/league/v4/entries/by-puuid/{puuid}"
-    data = Api_Get(url)
-
-    tier, rank, leaguePoints = "unranked", "", 0
-    wins, losses = None, None
-    
-    for info in data:
-        if info["queueType"] == "RANKED_SOLO_5x5":
-            tier = info["tier"]
-            rank = info["rank"]
-            wins = info["wins"]
-            losses = info["losses"]
-            leaguePoints = info["leaguePoints"]
-
-
-    if wins or losses:
-        ranked_winrate = wins/(wins+losses)*100
-    else:
-        ranked_winrate = None
-        
-    tier = tier.lower()        
-    url = f"https://europe.api.riotgames.com/lol/match/v5/matches/by-puuid/{puuid}/ids?queue=420"
-
-    matches = Api_Get(url)
-    st.session_state.api_requests += 1
-
-    if not matches:
-        # Smazáno st.write(...) které způsobovalo zmatení Streamlitu
-        show_rank(GAME_NAME, TAG_LINE, tier, ranked_winrate, rank, leaguePoints, profile_pic_url)
-        with st.container(border=True):
-            st.markdown("**No games this season**")
-        st.stop()
-
-    if "pocet_vyher" not in st.session_state:
-        st.session_state.pocet_vyher = 0
-
-    prouzky = []
     with st.spinner("Loading profile..."):
+
+        # pokud neni vyplnene jmeno nebo tag tak vyhodi error
+        if not GAME_NAME or not TAG_LINE:
+            st.error("Fill the Summener name and Tag!")
+            st.stop()
+
+        st.session_state.all_teammates = {}
+        st.session_state.pocet_vyher = 0
+        st.session_state.api_requests = 0
+        st.session_state.nacteno_z_databaze = 0
+
+        puuid = FindPlayer(GAME_NAME, TAG_LINE)
+        st.session_state.api_requests += 1
+        if not puuid:
+            st.error("Player not found")
+            st.stop()
+        
+        status, summoner = GetSummonerByPuuid(puuid, server)
+        if status == 404:
+            st.error("Wrong region")
+            st.stop()
+
+        profileIconId = summoner["profileIconId"]
+        profile_pic_url = f"https://ddragon.leagueoflegends.com/cdn/{ddragon_patch}/img/profileicon/{profileIconId}.png"
+
+        url = f"https://{server}.api.riotgames.com/lol/league/v4/entries/by-puuid/{puuid}"
+        data = Api_Get(url)
+
+        tier, rank, leaguePoints = "unranked", "", 0
+        wins, losses = None, None
+        
+        for info in data:
+            if info["queueType"] == "RANKED_SOLO_5x5":
+                tier = info["tier"]
+                rank = info["rank"]
+                wins = info["wins"]
+                losses = info["losses"]
+                leaguePoints = info["leaguePoints"]
+
+
+        if wins or losses:
+            ranked_winrate = wins/(wins+losses)*100
+        else:
+            ranked_winrate = None
+            
+        tier = tier.lower()        
+        url = f"https://europe.api.riotgames.com/lol/match/v5/matches/by-puuid/{puuid}/ids?queue=420"
+
+        matches = Api_Get(url)
+        st.session_state.api_requests += 1
+
+        if not matches:
+            # Smazáno st.write(...) které způsobovalo zmatení Streamlitu
+            show_rank(GAME_NAME, TAG_LINE, tier, ranked_winrate, rank, leaguePoints, profile_pic_url)
+            with st.container(border=True):
+                st.markdown("**No games this season**")
+            st.stop()
+
+        if "pocet_vyher" not in st.session_state:
+            st.session_state.pocet_vyher = 0
+
+        prouzky = []
         for i in range(pocet_her):
 
             # pokud jeste neni v databazi, tak ulozi
@@ -221,34 +222,34 @@ if Load_but or auto_load:
                 if player["win"] == win:
                     st.session_state.all_teammates[name] = st.session_state.all_teammates.get(name, 0) + 1
 
-    most_games_played_with = max(st.session_state.all_teammates, key=st.session_state.all_teammates.get) if st.session_state.all_teammates else None        
-                
-    hrac_puuid = None
-    if most_games_played_with:
+        most_games_played_with = max(st.session_state.all_teammates, key=st.session_state.all_teammates.get) if st.session_state.all_teammates else None        
+                    
+        hrac_puuid = None
+        if most_games_played_with:
+            for zapas in prouzky:
+                for player in zapas["players"]:
+                    if player["riotIdGameName"] == most_games_played_with:
+                        hrac_puuid = player["puuid"]
+                        break
+                if hrac_puuid:
+                    break
+        
+        spolecne_hry = 0
+        spolecne_vyhry = 0
+
         for zapas in prouzky:
             for player in zapas["players"]:
-                if player["riotIdGameName"] == most_games_played_with:
-                    hrac_puuid = player["puuid"]
-                    break
-            if hrac_puuid:
-                break
-    
-    spolecne_hry = 0
-    spolecne_vyhry = 0
+                if player["riotIdGameName"] == most_games_played_with and player["win"] == zapas["win"]:
+                    spolecne_hry += 1
+                    if zapas["win"]:
+                        spolecne_vyhry += 1
 
-    for zapas in prouzky:
-        for player in zapas["players"]:
-            if player["riotIdGameName"] == most_games_played_with and player["win"] == zapas["win"]:
-                spolecne_hry += 1
-                if zapas["win"]:
-                    spolecne_vyhry += 1
+        spolecny_winrate = round(spolecne_vyhry / spolecne_hry * 100, 1) if spolecne_hry > 0 else 0
 
-    spolecny_winrate = round(spolecne_vyhry / spolecne_hry * 100, 1) if spolecne_hry > 0 else 0
+        status, summoner = GetSummonerByPuuid(hrac_puuid, server)
+        profileIconId = summoner["profileIconId"]
 
-    status, summoner = GetSummonerByPuuid(hrac_puuid, server)
-    profileIconId = summoner["profileIconId"]
-
-    most_played_profile_icon = f"https://ddragon.leagueoflegends.com/cdn/{ddragon_patch}/img/profileicon/{profileIconId}.png"
+        most_played_profile_icon = f"https://ddragon.leagueoflegends.com/cdn/{ddragon_patch}/img/profileicon/{profileIconId}.png"
 
     #----------------------------------------------------------------------------------------------------------
     #----------------------------------------------------------------------------------------------------------    
