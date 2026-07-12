@@ -44,6 +44,9 @@ def show_most_played(most_games_played_with, most_played_profile_icon, region, h
     return
 
 def show_gameinfo(zapas):
+
+    url_tlacitka = f"?kliknuto={zapas['championName']}"
+
     st.markdown(
         f"""
         <div style="
@@ -55,7 +58,9 @@ def show_gameinfo(zapas):
             align-items: center;
             gap: 15px;
         ">
-            <img src="{zapas['url_ikonky']}" style="width: 60px; height: 60px; border-radius: 8px; border: 2px solid #888;">
+            <a href="{url_tlacitka}" target="_self" style="text-decoration: none; display: flex;">
+                <img src="{zapas['url_ikonky']}" style="width: 60px; height: 60px; border-radius: 8px; border: 2px solid #888; cursor: pointer;" title="Klikni pro detail šampióna">
+            </a>
             <h4 style="color: white; margin: 0; font-weight: bold;">
                 {zapas['championName']} — {zapas['text_vysledku']} — {zapas['kills']}/{zapas['deaths']}/{zapas['assists']} — KDA {zapas['kda']}
             </h4>
@@ -64,3 +69,6 @@ def show_gameinfo(zapas):
         unsafe_allow_html=True
     )
     return
+
+def show_champion_image(url):
+    st.image(url)
