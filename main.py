@@ -1,14 +1,18 @@
 import json
+import os
 import streamlit as st
 
 from api_calls import FindPlayer, Api_Get, GetSummonerByPuuid, ddragon_patch, champion_data
 from ui import show_rank, show_most_played, show_gameinfo, show_champion_image
 from logic import AllPlayers, CountKDA
 
-st.title("ranked.gg")
+st.title("LoL Player Analytics")
 
-with open("databaze.json", "r") as f:
-    databaze = json.load(f)
+if os.path.exists("databaze.json"):
+    with open("databaze.json", "r") as f:
+        databaze = json.load(f)
+else:
+    databaze = {"matches": {}}
 
 params = st.query_params
 
